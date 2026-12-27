@@ -113,23 +113,22 @@ async function visit(browser, url, viewport, work) {
 async function catalogFlow({ page }, url, size) {
   const cards = page.locator('.card')
   await page.goto(url)
-  await page.locator('input:enabled').waitFor()
+  await page.locator('input[type="search"]:enabled').waitFor()
   await screenCheck(page)
   assert.equal(await cards.count(), catalog.length)
-  await page.waitForFunction(() => document.querySelector('canvas.river')?.hasAttribute('width'))
-  await page.evaluate(() => document.fonts.ready)
-  const fonts = await page.evaluate(() =>
-    Array.from(document.fonts, (f) =>
-      f.status === 'loaded' ? f.family.replaceAll(/["']/g, '') : null,
-    ),
+  assert.equal(await page.getByRole('heading', { level: 1 }).innerText(), 'Examples')
+  assert.equal(await page.locator('canvas').count(), 0)
+  assert.equal(await page.locator('.card .shortcut').count(), catalog.length)
+  assert.equal(
+    await page.locator('.card a[download]').count(),
+    catalog.filter((app) => !app.live).length,
   )
-  for (const face of ['Inter', 'Sora', 'Paper Mono']) assert.ok(fonts.includes(face), face)
   const mobile = page.viewportSize().width <= 700
   const menu = page.locator('.menu summary')
   assert.equal(await menu.isVisible(), mobile)
   if (mobile) {
     await menu.click()
-    await page.locator('.mobileLinks').getByText('Documentation').waitFor()
+    await page.locator('.mobileLinks').getByRole('link', { name: 'Docs' }).waitFor()
     await page.keyboard.press('Escape')
     assert.equal(await page.locator('.mobileLinks').isVisible(), false)
     assert.ok(await menu.evaluate((el) => document.activeElement === el))
@@ -140,38 +139,37 @@ async function catalogFlow({ page }, url, size) {
     await page.evaluate(() => window.scrollTo(0, 0))
   }
   await accessibility(page)
-  await button(page, 'Switch to light mode').click()
-  await page.locator('html.light').waitFor()
+  await button(page, 'Switch to dark mode').click()
+  await page.locator('html.dark').waitFor()
   await accessibility(page)
   await page.keyboard.press('t')
-  await page.locator('html:not(.light)').waitFor()
+  await page.locator('html:not(.dark)').waitFor()
   await page.keyboard.press('/')
   const search = page.getByRole('searchbox')
   assert.equal(await search.evaluate((el) => el === document.activeElement), true)
   await page.keyboard.type('t')
   assert.equal(await search.inputValue(), 't')
-  assert.equal(await page.locator('html.light').count(), 0)
+  assert.equal(await page.locator('html.dark').count(), 0)
   await search.fill('unknown-app-name')
   await button(page, 'Show every project').click()
-  await button(page, 'Live demos only').click()
+  await page.getByRole('checkbox', { name: 'Live only' }).check()
   assert.equal(await cards.count(), catalog.filter((item) => item.live).length)
-  if (mobile) await page.getByRole('combobox', { name: 'Category' }).selectOption('Creative')
-  else await button(page, 'Creative').click()
+  await page.getByRole('combobox', { name: 'Category' }).selectOption('Creative')
   await page.getByLabel('Difficulty').selectOption('Start')
   await search.fill('print')
-  await button(page, 'Switch to light mode').click()
+  await button(page, 'Switch to dark mode').click()
   await page.reload()
   await page.locator('.clear').waitFor()
-  await button(page, 'Switch to dark mode').waitFor()
+  await button(page, 'Switch to light mode').waitFor()
   assert.equal(await cards.count(), 1)
   await page.getByRole('link', { name: /^Print archive/ }).click()
-  await button(page, 'Switch to dark mode').waitFor()
+  await button(page, 'Switch to light mode').waitFor()
   await button(page, 'Phone').click()
   await page.locator('.phone img').evaluate((img) => img.decode())
   await screenCheck(page)
   await accessibility(page)
   await page.getByRole('link', { name: /Compare all/ }).click()
-  await button(page, 'Switch to dark mode').click()
+  await button(page, 'Switch to light mode').click()
   await page.getByRole('combobox').selectOption('name')
   await screenCheck(page)
   assert.equal(await page.locator('tbody tr').count(), catalog.length)
@@ -241,13 +239,9 @@ try {
     await visit(browser, url, { width: 1440, height: 880 }, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.goto(url)
-      await page.locator('input:enabled').waitFor()
-      await page.waitForFunction(() =>
-        document.querySelector('canvas.river')?.hasAttribute('width'),
-      )
-      await page.evaluate(() => document.fonts.ready)
+      await page.locator('input[type="search"]:enabled').waitFor()
       await Promise.all(
-        (await page.locator('.shot img').all())
+        (await page.locator('.shot').all())
           .slice(0, 3)
           .map((item) => item.evaluate((img) => img.decode())),
       )

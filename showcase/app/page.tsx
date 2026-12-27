@@ -2,14 +2,13 @@ import { useEffect, useState } from 'react'
 import { useHydrated, type PageProps } from 'vessel-react'
 import { items } from '../lib/data.server'
 import { Header, Footer, Copy, Metadata } from '../lib/components'
-import { Landscape } from '../lib/landscape'
+import { repo } from '../lib/site'
 
 export const prerender = true
 export function load() {
   return {
     items,
     categories: [...new Set(items.map((x) => x.category))].sort(),
-    live: items.filter((x) => x.live).length,
   }
 }
 
@@ -84,7 +83,8 @@ export default function Gallery({ data }: PageProps<typeof load>) {
       .split(/\s+/)
       .every((word) => haystack.includes(word))
   })
-  const filtered = results.length < data.items.length || q.length > 0
+  const filtered =
+    live || level !== defaults.level || category !== defaults.category || q.length > 0
   return (
     <div className="wrap">
       <Metadata
@@ -93,155 +93,107 @@ export default function Gallery({ data }: PageProps<typeof load>) {
       />
       <Header />
       <main id="main">
-        <div className="hero">
-          <div className="intro">
-            <h1>Vessel demos</h1>
-            <p>
-              {data.items.length} React apps with source code and guides. Try {data.live} in your
-              browser or download any app to run locally.
-            </p>
-            <a className="first" href="./examples/ticket-booth/">
-              Start with the ticket booth <span aria-hidden="true">→</span>
-            </a>
-          </div>
-          <Landscape />
-        </div>
-
-        <div className="tools">
+        <div className="tools" role="search" aria-label="Filter examples">
           <label className="search">
             <svg
-              width="20"
-              height="20"
+              width="17"
+              height="17"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
+              strokeLinecap="round"
               aria-hidden="true"
             >
               <circle cx="10" cy="10" r="7" />
               <path d="m15 15 6 6" />
             </svg>
             <input
-              aria-keyshortcuts="/"
-              disabled={!ready}
               type="search"
               aria-label="Search examples"
+              aria-keyshortcuts="/"
+              placeholder={`Search ${data.items.length} examples`}
+              disabled={!ready}
               maxLength={100}
-              placeholder="Search apps and features"
               value={q}
-              onChange={(e) => change({ q: e.target.value })}
+              onChange={(event) => change({ q: event.target.value })}
             />
-            <kbd aria-hidden="true">/</kbd>
           </label>
           <select
-            className="categorySelect"
-            value={category}
             aria-label="Category"
             disabled={!ready}
-            onChange={(e) => change({ category: e.target.value })}
+            value={category}
+            onChange={(event) => change({ category: event.target.value })}
           >
-            <option value="All">All topics</option>
+            <option value="All">All categories</option>
             {data.categories.map((name) => (
               <option key={name}>{name}</option>
             ))}
           </select>
           <select
-            value={level}
             aria-label="Difficulty"
             disabled={!ready}
-            onChange={(e) => change({ level: e.target.value })}
+            value={level}
+            onChange={(event) => change({ level: event.target.value })}
           >
-            {levels.map((opt) => (
-              <option key={opt}>{opt}</option>
+            {levels.map((name) => (
+              <option key={name}>{name}</option>
             ))}
           </select>
-          <button
-            type="button"
-            className="live"
-            aria-label="Live demos only"
-            aria-pressed={live}
-            disabled={!ready}
-            onClick={() => change({ live: !live })}
-          >
-            <span aria-hidden="true" className="dot" />
-            <span>
-              Live<span className="liveLabel"> demos only</span>
-            </span>
-          </button>
+          <label className="live">
+            <input
+              type="checkbox"
+              disabled={!ready}
+              checked={live}
+              onChange={(event) => change({ live: event.target.checked })}
+            />
+            Live only
+          </label>
         </div>
-        <div className="bar">
-          <div role="group" aria-label="Category" className="categories">
-            {['All', ...data.categories].map((name) => (
-              <button
-                key={name}
-                aria-pressed={category === name}
-                disabled={!ready}
-                onClick={() => change({ category: name })}
-              >
-                {name}
-              </button>
-            ))}
-          </div>
-          <div className="matches">
-            <span role="status">
-              {results.length} {results.length === 1 ? 'example' : 'examples'}
-            </span>
-            {filtered ? (
-              <button className="clear" onClick={() => change(defaults)}>
-                Clear filters
-              </button>
-            ) : (
-              <a className="compareShortcut textLink" href="./compare/">
-                Compare examples →
-              </a>
-            )}
-          </div>
+        <div className="matches">
+          <span role="status">
+            {filtered && `${results.length} ${results.length === 1 ? 'example' : 'examples'}`}
+          </span>
+          {filtered && (
+            <button className="clear" onClick={() => change(defaults)}>
+              Clear filters
+            </button>
+          )}
         </div>
-
         <section aria-label="Examples" className="cards">
           {results.map((demo, i) => (
             <article key={demo.id} className="card">
-              <a className="open" href={'./examples/' + demo.id + '/'}>
-                <div className="shot">
+              <h2>
+                <a className="open" href={'./examples/' + demo.id + '/'}>
                   <img
                     width="1440"
                     height="960"
+                    className="shot"
                     src={'./previews/' + demo.id + '.jpg'}
                     loading={i < 3 ? 'eager' : 'lazy'}
                     alt=""
                   />
-                </div>
-                <div className="line">
-                  <h2>{demo.title}</h2>
-                  <span aria-hidden="true" className="arrow">
-                    ↗
-                  </span>
-                </div>
-                <p>{demo.summary}</p>
-              </a>
-              <div className="cardFoot">
-                <span>{demo.level}</span>
-                <span>{demo.delivery}</span>
-                {demo.live ? (
-                  <a
-                    className="try"
-                    href={'./' + demo.tryPath}
-                    aria-label={'Try live · ' + demo.title}
-                  >
-                    <i className="dot" />
-                    Try live
-                  </a>
-                ) : (
-                  <a
-                    className="get"
-                    href={'./download/' + demo.id + '.zip'}
-                    download
-                    aria-label={'ZIP ↓ Download ' + demo.title}
-                  >
-                    ZIP ↓
-                  </a>
-                )}
-              </div>
+                  <span>{demo.title}</span>
+                </a>
+              </h2>
+              {demo.live ? (
+                <a
+                  className="shortcut"
+                  href={'./' + demo.tryPath}
+                  aria-label={'Live demo of ' + demo.title}
+                >
+                  Live <span aria-hidden="true">↗</span>
+                </a>
+              ) : (
+                <a
+                  className="shortcut"
+                  href={'./download/' + demo.id + '.zip'}
+                  download
+                  aria-label={'ZIP download for ' + demo.title}
+                >
+                  ZIP <span aria-hidden="true">↓</span>
+                </a>
+              )}
             </article>
           ))}
         </section>
@@ -255,28 +207,16 @@ export default function Gallery({ data }: PageProps<typeof load>) {
         )}
         <section className="start" id="start">
           <div>
-            <h2>Run your first demo</h2>
+            <h2>Quick start</h2>
             <p>
-              Use Node.js 24 and npm 10 or newer. The examples include sample data and need no
-              accounts or API keys.
+              Download an example, unzip it and run these commands in its folder. Use Node.js 24 and
+              npm 10 or newer.
             </p>
-            <p>
-              Have a ZIP? Unpack it, open a terminal in its folder and run <code>npm ci</code>, then{' '}
-              <code>npm run dev</code>.
-            </p>
+            <a className="textLink" href={repo + '/blob/main/docs/running.md'}>
+              Setup guide
+            </a>
           </div>
-          <div>
-            <h3>Or clone the collection</h3>
-            <Copy
-              command={
-                'git clone https://github.com/handotdev/vessel-demos.git\ncd vessel-demos\nnpm ci\nnpm run dev -- ticket-booth'
-              }
-            />
-            <p>
-              Run <code>npm run list</code> for every example. Use <a href="./compare/">Compare</a>{' '}
-              to inspect what each page sends to the browser.
-            </p>
-          </div>
+          <Copy command={'npm ci\nnpm run dev'} />
         </section>
       </main>
       <Footer />

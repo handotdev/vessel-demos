@@ -1,5 +1,5 @@
 import { useContext, useEffect, useRef, useState } from 'react'
-import { GitHubIcon, Mark, Menu, Moon, Sun } from './icons'
+import { Menu, Moon, Sun } from './icons'
 import { Theme } from './theme'
 import { useHydrated } from 'vessel-react'
 import { repo, origin, base } from './site'
@@ -41,17 +41,19 @@ type Navigation = { home: string; compare: boolean }
 function Links({ home, compare }: Navigation) {
   return (
     <>
-      <a href="https://vesseljs.com/start">Documentation</a>
       <a href={home + 'compare/'} aria-current={compare ? 'page' : undefined}>
         Compare
       </a>
       <a href={home + '#start'}>Quick start</a>
+      <a href="https://vesseljs.com/start">
+        Docs <span aria-hidden="true">↗</span>
+      </a>
     </>
   )
 }
 
 export function Header({ home = './', compare = false }: Partial<Navigation>) {
-  const { light, toggle } = useContext(Theme)
+  const { dark, toggle } = useContext(Theme)
   const ready = useHydrated()
   const menu = useRef<HTMLDetailsElement>(null)
 
@@ -89,17 +91,19 @@ export function Header({ home = './', compare = false }: Partial<Navigation>) {
         Skip to content
       </a>
       <header className="top">
-        <nav aria-label="Main">
-          <a href={home} className="logo" aria-label="Vessel demos home">
-            <Mark />
-            Vessel
+        {home === './' ? (
+          <h1>Examples</h1>
+        ) : (
+          <a className="home" href={home}>
+            Examples
           </a>
+        )}
+        <nav aria-label="Main">
           <div className="desktopLinks">
             <Links home={home} compare={compare} />
           </div>
-          <a className="repo" href={repo}>
-            <GitHubIcon />
-            GitHub
+          <a href={repo}>
+            GitHub <span aria-hidden="true">↗</span>
           </a>
           <button
             className="theme"
@@ -107,7 +111,7 @@ export function Header({ home = './', compare = false }: Partial<Navigation>) {
             disabled={!ready}
             onClick={toggle}
             aria-keyshortcuts="t"
-            aria-label={'Switch to ' + (light ? 'dark' : 'light') + ' mode'}
+            aria-label={'Switch to ' + (dark ? 'light' : 'dark') + ' mode'}
           >
             <Sun />
             <Moon />
@@ -137,10 +141,7 @@ export function Header({ home = './', compare = false }: Partial<Navigation>) {
 export function Footer({ home = './' }: { home?: string }) {
   return (
     <footer>
-      <span className="credit">
-        <Mark /> Built with <a href="https://vesseljs.com/">Vessel</a> ·{' '}
-        <a href={repo + '/blob/main/LICENSE'}>MIT license</a>
-      </span>
+      <a href={repo + '/blob/main/LICENSE'}>MIT license</a>
       <nav aria-label="Footer">
         <a href={home + 'examples.json'}>Catalog JSON</a>
         <a href={repo + '/blob/main/CONTRIBUTING.md'}>Contribute ↗</a>

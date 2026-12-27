@@ -4,24 +4,24 @@ import './site.css'
 
 // Read the preference before the first paint, including on direct visits to a guide.
 const beforePaint = `try {
-  if (localStorage.getItem("vessel-demos-theme") === "light")
-    document.documentElement.classList.add("light")
+  if (localStorage.getItem("vessel-demos-theme") === "dark")
+    document.documentElement.classList.add("dark")
 } catch {}`
 
 export default function Layout({ children }: { children: ReactNode }) {
-  const [light, setLight] = useState(false)
+  const [dark, setDark] = useState(false)
   function toggle() {
-    const next = document.documentElement.classList.toggle('light')
-    setLight(next)
+    const next = document.documentElement.classList.toggle('dark')
+    setDark(next)
     try {
-      localStorage.setItem('vessel-demos-theme', next ? 'light' : 'dark')
+      localStorage.setItem('vessel-demos-theme', next ? 'dark' : 'light')
     } catch {
       // Private browsing can disable storage. The current page still works.
     }
   }
 
   useLayoutEffect(() => {
-    setLight(document.documentElement.classList.contains('light'))
+    setDark(document.documentElement.classList.contains('dark'))
     function shortcut(event: KeyboardEvent) {
       if (
         event.key !== 't' ||
@@ -45,7 +45,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   }, [])
 
   return (
-    <Theme.Provider value={{ light, toggle }}>
+    <Theme.Provider value={{ dark, toggle }}>
       <script>{beforePaint}</script>
       {children}
     </Theme.Provider>

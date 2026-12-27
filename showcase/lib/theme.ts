@@ -1,3 +1,3 @@
 import { createContext } from 'react'
 
-export const Theme = createContext({ light: false, toggle: () => {} })
+export const Theme = createContext({ dark: false, toggle: () => {} })
