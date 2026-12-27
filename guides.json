@@ -1,0 +1,618 @@
+{
+  "ticket-booth": {
+    "change": "Change the price from 14 to 16 in the loader. Reload and check that two tickets cost $32, then add a third. Look at the print preview too.",
+    "limit": "Printing creates a sample pass. There is no reservation, payment or stored customer information.",
+    "steps": [
+      {
+        "title": "Start with public data",
+        "file": "app/page.tsx",
+        "at": "export const prerender",
+        "body": "The loader supplies the event and price. Vessel renders the first page from that data. Prerendering is appropriate because every visitor gets the same event.",
+        "lines": 4
+      },
+      {
+        "title": "Turn on the controls",
+        "file": "app/page.tsx",
+        "at": "export default function Ticket",
+        "body": "React keeps the count in this tab. useHydrated tells the controls when the page can handle clicks. The first render works before the browser has run the script.",
+        "lines": 3
+      },
+      {
+        "title": "Compute the total",
+        "file": "app/page.tsx",
+        "at": "<output aria-live",
+        "body": "Multiplying the loader price by the current count gives the total. A polite live region announces the change without moving focus.",
+        "lines": 3
+      }
+    ]
+  },
+  "trail-journal": {
+    "change": "Write a fourth trail in the collection and give it a public illustration. Export the app and check that both the index and the new URL exist.",
+    "limit": "Exported text, coordinates and illustrations are public. Rebuild after editing an article. The walking estimate uses a constant pace and fictional terrain.",
+    "steps": [
+      {
+        "title": "List the paths",
+        "file": "app/hikes/[slug]/page.tsx",
+        "at": "export function generateStaticParams",
+        "body": "The bracketed folder accepts a slug. This function tells the static exporter which slugs exist. It reads the same index as the home page."
+      },
+      {
+        "title": "Find one walk",
+        "file": "lib/hikes.server.ts",
+        "at": "export function getTrail",
+        "body": "The loader reads the slug and returns one story. A missing entry produces a 404 response. The next walk is picked from the same ordered collection."
+      },
+      {
+        "title": "Limit the interactive area",
+        "file": "app/hikes/[slug]/page.tsx",
+        "at": "function Pace",
+        "body": "Only the pace calculator needs state. It receives a number, converts hours to minutes and updates an output when the slider moves. The story remains static HTML.",
+        "lines": 4
+      }
+    ]
+  },
+  "poster-studio": {
+    "change": "Add a colour to the palette. Apply it to a circle, undo, redo and inspect the fill in the exported SVG.",
+    "limit": "Edits live in memory until the tab closes or reloads. Export saves a finished image. The app has no file importer or cloud storage.",
+    "steps": [
+      {
+        "title": "Represent one composition",
+        "file": "lib/model.ts",
+        "at": "export const begin",
+        "body": "The current poster, its predecessors and its redo stack are separate arrays. A new edit retains up to 50 earlier snapshots and discards the abandoned future.",
+        "lines": 5
+      },
+      {
+        "title": "Finish a drag",
+        "file": "app/page.tsx",
+        "at": "function up(",
+        "body": "The drawing surface turns pointer coordinates into artwork coordinates. Finishing a drag commits the change once, so undo reverses a complete gesture."
+      },
+      {
+        "title": "Export a clean picture",
+        "file": "lib/model.ts",
+        "at": "export function svg(",
+        "body": "The model supplies the paths and fills for a standalone SVG. Selection handles and editing controls stay in the application."
+      }
+    ]
+  },
+  "studio-booking": {
+    "change": "Add an afternoon session with a new slot ID. Try reserving that seat from two private windows and inspect the response to the losing request.",
+    "limit": "Each browser gets a demo ownership cookie. Losing the cookie leaves the reservation in the local database. Real bookings need verified accounts or a recovery process.",
+    "steps": [
+      {
+        "title": "Use the same route for reading and writing",
+        "file": "app/page.tsx",
+        "at": "export function load(",
+        "body": "Vessel calls load for the schedule. A native form POST reaches action with parsed fields, request headers and a place to set response headers.",
+        "lines": 6
+      },
+      {
+        "title": "Make the database decide",
+        "file": "lib/slots.server.ts",
+        "at": "const saved = db",
+        "body": "The slot has a primary key and the owner has a unique constraint. An insert that conflicts changes zero rows. Two requests racing for the same seat cannot both succeed.",
+        "lines": 9
+      },
+      {
+        "title": "Identify the returning visitor",
+        "file": "lib/request.server.ts",
+        "at": "export function setCookie",
+        "body": "The server sets the opaque ID in a cookie. Cancellation matches both the requested slot and that ID, so a different browser cannot cancel the seat by naming the slot."
+      }
+    ]
+  },
+  "storefront": {
+    "change": "Change the free delivery threshold in the quote function. Update the copy, then check one order just below the new threshold and one exactly on it.",
+    "limit": "Orders return a fictional reference. The server takes no payment, reserves no stock and stores no order. The shopping bag uses this browser’s local storage.",
+    "steps": [
+      {
+        "title": "Keep the bag across pages",
+        "file": "app/layout.tsx",
+        "at": "const [bag",
+        "body": "A shared layout owns the bag. It validates a stored copy after the first render, then gives collection, product and bag pages access through React context.",
+        "lines": 12
+      },
+      {
+        "title": "Work in cents",
+        "file": "lib/catalog.ts",
+        "at": "export function quote",
+        "body": "A single function calculates the subtotal and delivery amount. Integer prices keep display rounding out of the calculation."
+      },
+      {
+        "title": "Check the order on the server",
+        "file": "app/api/order/route.ts",
+        "at": "export async function POST",
+        "body": "The browser submits product IDs and quantities. The route rejects invalid items and runs the quote again using the server’s own prices."
+      }
+    ]
+  },
+  "train-board": {
+    "change": "Raise the delay to three seconds. Reload with the network panel open, then switch to the disrupted feed. Observe which parts of the page still arrive immediately.",
+    "limit": "The station feed is simulated. The first document uses streaming and needs JavaScript to reveal each result. A buffering proxy can hide the benefit. Use the regular server.",
+    "steps": [
+      {
+        "title": "Separate the two reads",
+        "file": "app/page.tsx",
+        "at": "export function load(",
+        "body": "Return the timetable and a top-level promise for the platform assignments. Waiting for that promise here would delay the first part of the page."
+      },
+      {
+        "title": "Keep slow work cancellable",
+        "file": "app/page.tsx",
+        "at": "async function assignments(",
+        "body": "The timer stands in for a network request. Passing the request signal allows the work to stop when the visitor leaves. A disrupted feed resolves to a value the UI can explain."
+      },
+      {
+        "title": "Reveal a platform",
+        "file": "app/page.tsx",
+        "at": "function Platform(",
+        "body": "React reads the promise inside a Suspense boundary. Each slot shows a placeholder while the lookup runs and a platform number or a staff referral when it finishes."
+      }
+    ]
+  },
+  "city-map": {
+    "change": "Move the starting view in the geometry module. Zoom, pan with the keyboard and press Fit city to check the reset behavior.",
+    "limit": "All places are fictional. Every point is sent to the page. For a much larger map, return only the points in the visible bounds and aggregate distant markers.",
+    "steps": [
+      {
+        "title": "Prepare the city",
+        "file": "app/page.tsx",
+        "at": "export const prerender",
+        "body": "The loader returns the same generated public places on every export. The map needs no tiles, geocoding API or external requests.",
+        "lines": 4
+      },
+      {
+        "title": "Clamp the viewport",
+        "file": "lib/geo.ts",
+        "at": "export function clamp",
+        "body": "The view stores its center and zoom. Clamping the center keeps the viewport inside the drawn area whether a pointer or a key moved it."
+      },
+      {
+        "title": "Coordinate map and list",
+        "file": "app/page.tsx",
+        "at": "function choose(",
+        "body": "Choosing an item recenters the diagram. The searchable, paginated place list provides an alternative to finding small points on the map."
+      }
+    ]
+  },
+  "recipe": {
+    "change": "Add another measured ingredient to the loader. Make three cakes, check its amount and reset to one cake.",
+    "limit": "Only the ingredient amounts change. Pan size, temperature and time refer to a single cake. Static export captures a public copy of the recipe.",
+    "steps": [
+      {
+        "title": "Describe one batch",
+        "file": "app/page.tsx",
+        "at": "export function load(",
+        "body": "Quantities are numbers and units are separate text. This lets the calculator multiply each quantity without parsing the ingredient name."
+      },
+      {
+        "title": "Give React one job",
+        "file": "app/page.tsx",
+        "at": "function Ingredients(",
+        "body": "The ingredient list accepts the loader’s return type. Local state counts whole cakes. The controls wait for hydration and limit the range to one through four.",
+        "lines": 3
+      },
+      {
+        "title": "Keep the method in HTML",
+        "file": "app/page.tsx",
+        "at": "<aside>",
+        "body": "The article passes plain data into a single child. The paragraphs and illustration around it need no React state. Use the explain command to inspect the isolated widget.",
+        "lines": 3
+      }
+    ]
+  },
+  "issue-tracker": {
+    "change": "Change the virtual list’s overscan setting. Compare the number of rendered tickets with the total in the heading, then try the paged view with a search term.",
+    "limit": "Each project starts with 3,000 generated issues in SQLite. Set DEMO_ISSUES before the first run to change that seed. Anyone with access to the demo can edit the board.",
+    "steps": [
+      {
+        "title": "Choose a loading strategy",
+        "file": "lib/board.server.ts",
+        "at": "export function loadBoard(",
+        "body": "The loader reads the project and view from the URL. The board can send all the records to a virtual list or narrow the result on the server for a paged view.",
+        "lines": 10
+      },
+      {
+        "title": "Render a small slice",
+        "file": "app/page.tsx",
+        "at": "const virtual = useVirtualizer(",
+        "body": "The scroll container and estimated row height determine which tickets need elements. Virtualization reduces the number of rendered rows. The full view still transfers the records.",
+        "lines": 8
+      },
+      {
+        "title": "Detect simultaneous edits",
+        "file": "lib/board.server.ts",
+        "at": "const updated = db",
+        "body": "Each update matches a version as well as an issue and team. An outdated edit affects zero rows, so the API sends HTTP 409 and the current record back to the editor.",
+        "lines": 13
+      }
+    ]
+  },
+  "analytics": {
+    "change": "Add a period of 14 days to the list of supported periods. Filter by one sales channel and verify that the CSV contains a row for each of those days.",
+    "limit": "The visit stream is seeded, fictional data held in server memory. DEMO_VISITS controls its size. For a real dashboard, aggregate in a database and authorize each report.",
+    "steps": [
+      {
+        "title": "Aggregate on the server",
+        "file": "lib/stats.server.ts",
+        "at": "export function aggregate(",
+        "body": "The query sets the reporting period and channel. The server turns individual visits into daily totals so the browser can draw the chart without receiving the raw events.",
+        "lines": 6
+      },
+      {
+        "title": "Cancel superseded reads",
+        "file": "app/page.tsx",
+        "at": "async function filter(",
+        "body": "Changing a filter aborts the earlier request. Its response cannot replace a more recent selection. The initial visit and later requests use the same report shape.",
+        "lines": 17
+      },
+      {
+        "title": "Download the visible range",
+        "file": "app/report.csv/route.ts",
+        "at": "export function GET(",
+        "body": "A file-like route serves a CSV attachment. It calls the same aggregate function with the selected filters, keeping the table and the download consistent."
+      }
+    ]
+  },
+  "live-poll": {
+    "change": "Open a private window beside the first one and change a vote during a reconnect. Check that both windows settle on the same total and the old choice loses one vote.",
+    "limit": "A cookie represents a browser. Clearing it allows a new vote. Streams are deliberately short lived. A production poll needs an identity policy and coordination across server instances.",
+    "steps": [
+      {
+        "title": "Replace a vote in one transaction",
+        "file": "lib/store.server.ts",
+        "at": "export function vote(",
+        "body": "The voter ID is unique. Changing a choice updates that row. A revision counter advances only when the data changed."
+      },
+      {
+        "title": "Send fresh revisions",
+        "file": "app/api/poll/route.ts",
+        "at": "const push = (value: Snapshot)",
+        "body": "The server-sent event carries a revision and the totals. A slow reader is disconnected instead of accumulating a queue. A new connection always begins with a snapshot.",
+        "lines": 13
+      },
+      {
+        "title": "Release subscriptions",
+        "file": "app/api/poll/route.ts",
+        "at": "const timer = setTimeout(",
+        "body": "A timer closes quiet streams after 6.5 seconds. Disconnecting also removes the listener. EventSource reconnects and receives any totals it missed.",
+        "lines": 17
+      }
+    ]
+  },
+  "print-gallery": {
+    "change": "Draw a seventh SVG and add its record to the collection. Update the printed edition counts and check that the last print links back to the first.",
+    "limit": "The collection is public and fixed at build time. The links download original vector artwork included in the project. Only add files you intend to distribute.",
+    "steps": [
+      {
+        "title": "Render an index",
+        "file": "app/page.tsx",
+        "at": "export function load(",
+        "body": "The index reads a public set of artworks. The anchor and image for each print are part of the HTML document."
+      },
+      {
+        "title": "Generate individual pages",
+        "file": "app/prints/[slug]/page.tsx",
+        "at": "export function generateStaticParams(",
+        "body": "A file with a bracketed segment describes every detail page. The exporter enumerates the slugs from the same collection as the index."
+      },
+      {
+        "title": "Make a circular tour",
+        "file": "app/prints/[slug]/page.tsx",
+        "at": "export function load(",
+        "body": "A missing slug returns 404. The remainder operation selects the next print and loops from the last one to the first. Each move is a regular link."
+      }
+    ]
+  },
+  "markdown-editor": {
+    "change": "Increase the autosave delay from 450 to 1,500 milliseconds. Pause after an edit, reload before saving and check whether the draft can be restored.",
+    "limit": "Everyone edits the same local document. Recovery is per tab and depends on available storage. Real collaboration also needs permissions, revision history and a merge policy.",
+    "steps": [
+      {
+        "title": "Save after a pause",
+        "file": "app/page.tsx",
+        "at": "const timer = setTimeout(persist",
+        "body": "The effect schedules a write after typing pauses. Cleanup cancels work that a later keystroke has superseded.",
+        "lines": 3
+      },
+      {
+        "title": "Check the revision",
+        "file": "lib/notebook.server.ts",
+        "at": "export function save(",
+        "body": "A conditional SQLite update rejects changes based on a stale copy. The API reports a conflict so the writer can choose which version to keep."
+      },
+      {
+        "title": "Recover a draft",
+        "file": "lib/recovery.ts",
+        "at": "const match = base.version",
+        "body": "A recovered draft has the original body and revision attached. Compare both against the server copy before reusing it so a reload cannot silently overwrite a newer edit.",
+        "lines": 6
+      }
+    ]
+  },
+  "streaming-chat": {
+    "change": "Add a scripted answer for the word museum. Ask for it, stop the response after a few words and retry. Check that the retry replaces the partial answer.",
+    "limit": "Replies come from a local phrase list. The demo calls no language model, stores no transcripts on the server and uses no paid credentials.",
+    "steps": [
+      {
+        "title": "Prepare a repeatable reply",
+        "file": "lib/answers.server.ts",
+        "at": "export function chunks(",
+        "body": "A small lookup finds a scripted answer. Splitting it into pairs of words creates a repeatable stream for testing and teaching."
+      },
+      {
+        "title": "Produce text on demand",
+        "file": "app/api/chat/route.ts",
+        "at": "const output = new ReadableStream",
+        "body": "The route writes UTF-8 chunks as the reader asks for them. Cancelling closes the timer and releases work. The GET endpoint exposes counts for the test.",
+        "lines": 17
+      },
+      {
+        "title": "Read without splitting characters",
+        "file": "app/page.tsx",
+        "at": "const reader = res.body",
+        "body": "TextDecoderStream keeps partial UTF-8 characters together across network chunks. The browser updates the active reply as new text arrives.",
+        "lines": 8
+      }
+    ]
+  },
+  "captions": {
+    "change": "Edit the second cue in sample.vtt so it starts at 00:00:03.500. Upload the corrected file, then try a cue whose end comes before its start.",
+    "limit": "This exercise accepts a narrow single-track WebVTT profile. Full WebVTT allows features such as overlapping cues, settings and identifiers that this checker flags. It never saves uploaded text.",
+    "steps": [
+      {
+        "title": "Accept a file in a native form",
+        "file": "app/page.tsx",
+        "at": "export const multipart",
+        "body": "The multipart flag gives the action standard FormData with File objects. On success the redirect carries only a count. The query is informational and can be edited.",
+        "lines": 11
+      },
+      {
+        "title": "Validate the bytes",
+        "file": "lib/check.ts",
+        "at": "export async function review(",
+        "body": "Require a single nonempty .vtt file no larger than 64 KiB. Decode strictly as UTF-8 before checking the text. A filename or MIME type alone cannot establish the contents."
+      },
+      {
+        "title": "Check the timing",
+        "file": "lib/check.ts",
+        "at": "const from = milliseconds",
+        "body": "Convert timestamps to integers and compare adjacent cues in milliseconds. Return the cue number and a fix when a time range overlaps or runs backwards.",
+        "lines": 14
+      }
+    ]
+  },
+  "circuit-game": {
+    "change": "Add a board with a different route. Start at the left edge, step between neighboring cells and finish on the right edge. Check that the hint solver can complete the board.",
+    "limit": "Each rotation is local component state. Reloading restarts the puzzle. Multiple paths may work. Hints follow one authored solution.",
+    "steps": [
+      {
+        "title": "Encode four directions",
+        "file": "lib/board.ts",
+        "at": "export function turn(",
+        "body": "The low four bits represent north, east, south and west. A left shift rotates the ports and the high bit wraps back to north."
+      },
+      {
+        "title": "Trace power through the board",
+        "file": "lib/board.ts",
+        "at": "export function connected(",
+        "body": "Visit a tile only if the neighboring track has a matching entrance. The set prevents loops, while the column checks prevent a jump across the edge of the grid."
+      },
+      {
+        "title": "Render the game from state",
+        "file": "app/page.tsx",
+        "at": "const lit = connected(",
+        "body": "The component derives powered tracks, winning state and hints from the current tiles. Native buttons provide the same move to mouse, touch and keyboard users.",
+        "lines": 8
+      }
+    ]
+  },
+  "docs": {
+    "change": "Add another chapter and give it a path with two segments. Export the site. Check the sidebar, previous and next links, the RSS feed and the generated HTML file.",
+    "limit": "The API and events are fictional. Configure the feed origin before publishing under your own domain. The app sets a zero-byte initial JavaScript budget.",
+    "steps": [
+      {
+        "title": "Map a path to a chapter",
+        "file": "app/guide/[...slug]/page.tsx",
+        "at": "export function generateStaticParams(",
+        "body": "The catch-all route receives an array of path segments. Split the stored string to enumerate pages and join it again inside the loader.",
+        "lines": 6
+      },
+      {
+        "title": "Handle a missing page",
+        "file": "app/404.tsx",
+        "at": "export default function Missing(",
+        "body": "A missing guide returns a 404. The custom page gives readers a route back to the complete index."
+      },
+      {
+        "title": "Publish a feed",
+        "file": "app/feed.xml/route.ts",
+        "at": "export const prerender",
+        "body": "A GET handler builds XML from the same chapter data. Static export writes the result to feed.xml. Escape XML characters before adding titles from outside this trusted dataset.",
+        "lines": 16
+      }
+    ]
+  },
+  "offline-pantry": {
+    "change": "After the offline copy is ready, disconnect and add an ingredient. Reload /stock while still offline and compare its count with the shopping list.",
+    "limit": "Use a production build on localhost or HTTPS. Reload the exact /stock URL. The service worker does not cache the redirect from /. Clear this origin’s site data to reset the list and worker. Changes stay on this device.",
+    "steps": [
+      {
+        "title": "Open the local store",
+        "file": "lib/storage.ts",
+        "at": "export function openStore(",
+        "body": "IndexedDB keeps stock between visits. The initial database upgrade creates storage and loads the example ingredients."
+      },
+      {
+        "title": "Cache the page dependencies",
+        "file": "lib/storage.ts",
+        "at": "export async function cachePage(",
+        "body": "Registration is scoped to the stock page. The browser lists the JavaScript and CSS resources it used, then sends the local asset paths to the worker.",
+        "lines": 17
+      },
+      {
+        "title": "Choose the offline response",
+        "file": "public/larder-worker.js",
+        "at": "self.addEventListener('fetch'",
+        "body": "The worker handles the stock document and matching same-origin build assets. It prefers the network for navigation and falls back to the stored document when offline.",
+        "lines": 21
+      }
+    ]
+  },
+  "museum": {
+    "change": "Add a fourth lamp with a shared slug, an illustration and labels in both languages. Update the displayed object count and verify that each translation points to the right lamp.",
+    "limit": "This is an imagined exhibition. Translations are authored alongside the data. The implementation keeps object IDs stable across languages and sets the content language on the main element.",
+    "steps": [
+      {
+        "title": "Enumerate language and object pairs",
+        "file": "app/[lang]/[slug]/page.tsx",
+        "at": "export function generateStaticParams(",
+        "body": "Two bracketed folders capture the language and the object. Expanding two languages across three objects gives six detail pages."
+      },
+      {
+        "title": "Read typed parameters",
+        "file": "app/[lang]/[slug]/page.tsx",
+        "at": "export function load(",
+        "body": "The type names both route parameters. The collection lookup rejects unknown objects or languages before selecting the translated text."
+      },
+      {
+        "title": "Preserve the visitor’s place",
+        "file": "lib/collection.server.ts",
+        "at": "const other = lang",
+        "body": "The language link changes only the first segment. The next-object link changes only the second. Both are normal links that work with scripting disabled.",
+        "lines": 15
+      }
+    ]
+  },
+  "book-club": {
+    "change": "View the page source and note data-batch. Reload without cookies, add a recommendation and load the shelf again. The batch changes after the write. Repeat via the JSON endpoint.",
+    "limit": "The list is public to anyone who can reach this demo. SQLite stores fictional seed records and new suggestions. Cache eviction is local to the running server. Add identity and moderation before accepting public submissions.",
+    "steps": [
+      {
+        "title": "Cache shared data",
+        "file": "app/page.tsx",
+        "at": "export const cache",
+        "body": "A one-minute cache can serve the same public shelf to multiple visitors. The batch identifier changes only when the loader runs.",
+        "lines": 4
+      },
+      {
+        "title": "Use a form action",
+        "file": "app/recommend/page.tsx",
+        "at": "export function action(",
+        "body": "The action validates a native form and redirects to the shelf. Vessel automatically clears cached loader data after a successful action."
+      },
+      {
+        "title": "Invalidate after an API write",
+        "file": "app/api/books/route.ts",
+        "at": "const result = recommend",
+        "body": "A JSON route has to call invalidate itself. Reject duplicates first, then invalidate after the insert succeeds. The database also registers a shutdown hook to close its connection.",
+        "lines": 4
+      }
+    ]
+  },
+  "shipping-api": {
+    "change": "Try replaying the same POST after advancing a parcel. Compare the replayed receipt with a fresh GET. Repeat a PATCH with the old ETag to see the precondition fail.",
+    "limit": "The API simulates shipments in SQLite. It calls no carrier. The collection and receipts are shared by all visitors. A real integration must scope idempotency keys to an authenticated customer and define a retention period.",
+    "steps": [
+      {
+        "title": "Address an individual parcel",
+        "file": "app/api/parcels/[id]/route.ts",
+        "at": "export function GET(",
+        "body": "The folder captures the parcel ID. GET returns a representation with an ETag. PATCH validates the requested transition for that ID.",
+        "lines": 7
+      },
+      {
+        "title": "Remember the original response",
+        "file": "lib/store.server.ts",
+        "at": "const prior = db.prepare",
+        "body": "An idempotency key identifies a creation request. Repeating the same payload replays the saved receipt. Changing the payload while reusing the key returns HTTP 409.",
+        "lines": 10
+      },
+      {
+        "title": "Check a precondition",
+        "file": "lib/store.server.ts",
+        "at": "const tag = request.headers",
+        "body": "The caller must include the current ETag in If-Match. A missing tag returns HTTP 428 and an outdated tag returns 412. Only the next stage is allowed.",
+        "lines": 9
+      }
+    ]
+  },
+  "csv-import": {
+    "change": "Add a row whose vendor includes a comma and wrap the vendor in double quotes. Import that row twice. The second pass should flag its reference as a duplicate.",
+    "limit": "The ledger lasts until a reload. Files are parsed in the browser. The demo limits file size and row count. If you add a persistence endpoint, repeat validation on the server.",
+    "steps": [
+      {
+        "title": "Read a local file",
+        "file": "app/page.tsx",
+        "at": "async function open(",
+        "body": "The file input supplies a browser File. Check size first and read the file as text. The example sends no file to a server."
+      },
+      {
+        "title": "Validate rows before importing",
+        "file": "lib/reconcile.ts",
+        "at": "export function reconcile(",
+        "body": "Papa Parse handles commas inside quotes. The importer checks the exact column order and row count, then builds a set of references already in the ledger.",
+        "lines": 12
+      },
+      {
+        "title": "Keep invalid rows for review",
+        "file": "app/page.tsx",
+        "at": "function commit(",
+        "body": "Only valid entries move to the ledger. Flagged rows remain visible for correction. Loading the same file again checks it against the updated ledger."
+      }
+    ]
+  },
+  "team-inbox": {
+    "change": "Switch between the North and South teams. Copy a North ticket URL, open it as Lin and observe the missing-ticket response. Switch to Pax and check the read-only view.",
+    "limit": "The account picker deliberately lets visitors impersonate fictional staff. A fresh browser starts as Mara. This is a permissions exercise. Replace the picker with real authentication before handling any private data.",
+    "steps": [
+      {
+        "title": "Resolve the demo account",
+        "file": "lib/inbox.server.ts",
+        "at": "function actor(",
+        "body": "The cookie contains an opaque session key. The server looks up the account and expiry in SQLite. An invalid or expired key falls back to the read-only account."
+      },
+      {
+        "title": "Filter before returning data",
+        "file": "lib/inbox.server.ts",
+        "at": "export function inbox(",
+        "body": "The loader selects only the active team’s tickets, then looks up the requested ticket within that list. A ticket from a different team gets a 404 response.",
+        "lines": 9
+      },
+      {
+        "title": "Enforce writes independently",
+        "file": "lib/inbox.server.ts",
+        "at": "const who = actor(request)",
+        "body": "The action resolves the actor again, checks write permission and verifies the ticket’s team. Removing the reply control alone would leave the server endpoint writable.",
+        "lines": 8
+      }
+    ]
+  },
+  "job-board": {
+    "change": "Change the number of results per page. Keep the page count and slice boundaries consistent. Test an empty result, the last page and a return trip from a role.",
+    "limit": "The default dataset has 5,000 fictional listings. Set DEMO_JOBS before starting the server to change its size. Cache only public data and keep visitor-specific information out of shared results.",
+    "steps": [
+      {
+        "title": "Use a regular GET form",
+        "file": "app/page.tsx",
+        "at": "<form method=\"get\"",
+        "body": "The query string contains the filters and order. The browser navigates to that address when the visitor submits the search. Reloads, bookmarks and Back work without a client router.",
+        "lines": 11
+      },
+      {
+        "title": "Constrain the query",
+        "file": "lib/directory.server.ts",
+        "at": "export function findJobs(",
+        "body": "The server trims the search, validates the city, chooses the sort and clamps the page number. It returns the current slice and generates links for related pages.",
+        "lines": 15
+      },
+      {
+        "title": "Keep a route back",
+        "file": "lib/directory.server.ts",
+        "at": "export function role(",
+        "body": "The detail loader checks the ID and preserves the search string in its return link. Both page loaders cache public results for sixty seconds."
+      }
+    ]
+  }
+}

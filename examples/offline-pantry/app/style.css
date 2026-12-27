@@ -1,0 +1,134 @@
+:root {
+  --paper: #fcfaf0;
+  --text: #263a26;
+  --surface: #fffef9;
+  --brand: #375b2a;
+  --line: #d9dfca;
+  --muted: #565f4d;
+  --tint: #e8edd9;
+  --heading: var(--book);
+  --soft: 18px;
+}
+.wrap {
+  max-width: 1040px;
+}
+.wordmark {
+  font: 700 1.6rem var(--book);
+}
+.jar {
+  width: 23px;
+  height: 23px;
+  background: #cf6d2a;
+  border-radius: 6px;
+  position: relative;
+}
+.jar:before {
+  content: '';
+  position: absolute;
+  background: #4e6038;
+  inset: -6px 1px auto;
+  height: 5px;
+  border-radius: 1px;
+}
+.jar:after {
+  content: '';
+  position: absolute;
+  background: #ffe7b6;
+  inset: 6px;
+}
+.lead {
+  gap: 0.6rem;
+  padding: 2.5rem 0 2rem;
+}
+.lead h1 {
+  font-size: clamp(2.6rem, 5vw, 4.4rem);
+  font-weight: 400;
+}
+.pantry {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+  gap: 5%;
+  align-items: start;
+}
+.tabs {
+  margin-bottom: 1.15rem;
+}
+.tabs button {
+  border-radius: 45px;
+}
+.food {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+}
+.food h2 {
+  font-family: ui-sans-serif, system-ui;
+  font-size: 1.04rem;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.35rem;
+  overflow-wrap: anywhere;
+}
+.need {
+  color: #954519;
+  font-size: 0.86rem;
+}
+.counter {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+.counter strong {
+  width: 2.1rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.food button {
+  padding: 0;
+  width: 38px;
+  min-height: 38px;
+  font-size: 1.15rem;
+  border-radius: 50%;
+  font-weight: 500;
+}
+.delete {
+  color: var(--muted);
+  background: none;
+  border-color: transparent;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.panel h2 {
+  font-weight: 400;
+  font-size: 1.75rem;
+}
+@media (max-width: 780px) {
+  .pantry {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .food {
+    gap: 0.45rem;
+  }
+  .food button {
+    min-height: 36px;
+    width: 36px;
+  }
+  .counter {
+    gap: 0.1rem;
+  }
+  .food h2 {
+    font-size: 1rem;
+  }
+  .lead {
+    padding: 1.8rem 0;
+  }
+  .lead .muted {
+    font-size: 0.9rem;
+  }
+}

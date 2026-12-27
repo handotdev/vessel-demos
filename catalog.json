@@ -1,0 +1,435 @@
+[
+  {
+    "id": "ticket-booth",
+    "title": "Ticket booth",
+    "name": "After Hours",
+    "category": "Commerce",
+    "level": "Start",
+    "mode": "full",
+    "live": true,
+    "route": "/",
+    "summary": "Pick a group size and print a sample pass for a lantern walk.",
+    "tags": [
+      "Server loader",
+      "React state",
+      "Print CSS"
+    ],
+    "task": "Add a ticket. The total changes from $28 to $42. Preview a sample pass in the print dialog.",
+    "color": "#a38afa"
+  },
+  {
+    "id": "trail-journal",
+    "title": "Trail journal",
+    "name": "Highline",
+    "category": "Publishing",
+    "level": "Start",
+    "mode": "islands",
+    "live": true,
+    "route": "/hikes/tarn",
+    "summary": "Read three illustrated field notes and change the walking pace on one trail.",
+    "tags": [
+      "Static paths",
+      "Isolated widget",
+      "useHydrated"
+    ],
+    "task": "Move the pace slider one step to the right. The estimate for The glass tarn becomes 2h 40m.",
+    "color": "#307063"
+  },
+  {
+    "id": "poster-studio",
+    "title": "Poster studio",
+    "name": "Cutout",
+    "category": "Creative",
+    "level": "Build",
+    "mode": "full",
+    "live": true,
+    "route": "/",
+    "summary": "Arrange a geometric print, undo a move and take home a vector file.",
+    "tags": [
+      "SVG",
+      "Pointer events",
+      "Undo history"
+    ],
+    "task": "Select a shape, nudge it with an arrow key, undo the move and export your poster as SVG.",
+    "color": "#ef6747"
+  },
+  {
+    "id": "studio-booking",
+    "title": "Workshop booking",
+    "name": "Wheelhouse",
+    "category": "Commerce",
+    "level": "Build",
+    "mode": "html",
+    "live": false,
+    "route": "/",
+    "summary": "Book the last seat in a pottery class using a form that works without JavaScript.",
+    "tags": [
+      "Native forms",
+      "SQLite",
+      "Server actions"
+    ],
+    "task": "Book Throw a bowl, reload and cancel. A second browser can only book the seat after you release it.",
+    "color": "#a55233"
+  },
+  {
+    "id": "storefront",
+    "title": "Ceramics shop",
+    "name": "Clay & Co.",
+    "category": "Commerce",
+    "level": "Build",
+    "mode": "full",
+    "live": false,
+    "route": "/",
+    "summary": "Carry a shopping bag between pages and recalculate prices on the server.",
+    "tags": [
+      "Shared layout",
+      "Dynamic routes",
+      "JSON API"
+    ],
+    "task": "Add a Cove mug twice. In the bag, add one more to unlock free delivery. Place a demo order.",
+    "color": "#8b5d38"
+  },
+  {
+    "id": "train-board",
+    "title": "Train departures",
+    "name": "Meridian",
+    "category": "Realtime",
+    "level": "Build",
+    "mode": "full",
+    "live": false,
+    "route": "/",
+    "summary": "See the timetable first, then watch platforms arrive on a slower connection.",
+    "tags": [
+      "Suspense",
+      "HTML streaming",
+      "Cancellation"
+    ],
+    "task": "Refresh and watch the platform assignments fill in. Switch to the disrupted feed and retry it.",
+    "color": "#19609a"
+  },
+  {
+    "id": "city-map",
+    "title": "City explorer",
+    "name": "Common Ground",
+    "category": "Data",
+    "level": "Build",
+    "mode": "full",
+    "live": true,
+    "route": "/",
+    "summary": "Explore a fictional city with 480 places, local search and a hand-drawn map.",
+    "tags": [
+      "SVG map",
+      "Server data",
+      "Keyboard controls"
+    ],
+    "task": "Filter to parks, select a place and zoom in. Reset the view to find the river again.",
+    "color": "#19755c"
+  },
+  {
+    "id": "recipe",
+    "title": "Recipe calculator",
+    "name": "Sundays",
+    "category": "Publishing",
+    "level": "Start",
+    "mode": "islands",
+    "live": true,
+    "route": "/",
+    "summary": "Scale a citrus cake recipe while the story and instructions stay plain HTML.",
+    "tags": [
+      "Isolated widget",
+      "Typed props",
+      "Static export"
+    ],
+    "task": "Double the number of servings. Check that every measured ingredient doubles, then reset the recipe.",
+    "color": "#df6b25"
+  },
+  {
+    "id": "issue-tracker",
+    "title": "Issue tracker",
+    "name": "Threadline",
+    "category": "Workspaces",
+    "level": "Deep dive",
+    "mode": "full",
+    "live": false,
+    "route": "/",
+    "summary": "Organize 3,000 tickets per project with optimistic updates and conflict recovery.",
+    "tags": [
+      "Virtual lists",
+      "SQLite",
+      "Optimistic UI"
+    ],
+    "task": "Move TR-1001, reload and check that the move stuck. Use pages to switch to server-side filtering.",
+    "color": "#5d51cf"
+  },
+  {
+    "id": "analytics",
+    "title": "Sales dashboard",
+    "name": "Pulse",
+    "category": "Data",
+    "level": "Build",
+    "mode": "full",
+    "live": false,
+    "route": "/",
+    "summary": "Slice 50,000 visits by channel, inspect a day and export a report.",
+    "tags": [
+      "Aggregation",
+      "URL filters",
+      "CSV export"
+    ],
+    "task": "Filter to seven days, switch the chart to sales and download the filtered CSV.",
+    "color": "#3058ce"
+  },
+  {
+    "id": "live-poll",
+    "title": "Live voting",
+    "name": "Show of Hands",
+    "category": "Realtime",
+    "level": "Deep dive",
+    "mode": "full",
+    "live": false,
+    "route": "/",
+    "summary": "Cast and change votes while everyone sees the count update.",
+    "tags": [
+      "Server-sent events",
+      "SQLite",
+      "Reconnects"
+    ],
+    "task": "Open a private window alongside your first one. Vote in both windows, then change a vote. The total stays the same.",
+    "color": "#6646c0"
+  },
+  {
+    "id": "print-gallery",
+    "title": "Print archive",
+    "name": "Offset",
+    "category": "Creative",
+    "level": "Start",
+    "mode": "html",
+    "live": true,
+    "route": "/",
+    "summary": "Browse an edition of graphic prints and follow each piece to its own page.",
+    "tags": [
+      "Static export",
+      "HTML only",
+      "Generated paths"
+    ],
+    "task": "Open a print and follow the next print link. Check that the collection works with scripts disabled.",
+    "color": "#b33c2f"
+  },
+  {
+    "id": "markdown-editor",
+    "title": "Markdown notebook",
+    "name": "Folio",
+    "category": "Workspaces",
+    "level": "Deep dive",
+    "mode": "full",
+    "live": false,
+    "route": "/",
+    "summary": "Write in split view, recover a local draft and resolve competing edits.",
+    "tags": [
+      "Autosave",
+      "Markdown",
+      "Conflict recovery"
+    ],
+    "task": "Edit the same draft in two tabs. Save one, then type in the other to see the conflict choices.",
+    "color": "#973f38"
+  },
+  {
+    "id": "streaming-chat",
+    "title": "Streaming chat",
+    "name": "Scout",
+    "category": "Realtime",
+    "level": "Build",
+    "mode": "full",
+    "live": false,
+    "route": "/",
+    "summary": "Ask a local travel guide for ideas, stop a reply and try again.",
+    "tags": [
+      "Response streams",
+      "AbortController",
+      "Local fixture"
+    ],
+    "task": "Ask for coffee, stop the reply and retry. The local guide finishes the answer without an API key.",
+    "color": "#246548"
+  },
+  {
+    "id": "captions",
+    "title": "Caption checker",
+    "name": "Subtext",
+    "category": "Data",
+    "level": "Build",
+    "mode": "html",
+    "live": false,
+    "route": "/",
+    "summary": "Upload a small subtitle file and spot timing problems before a screening.",
+    "tags": [
+      "Multipart forms",
+      "File validation",
+      "Server action"
+    ],
+    "task": "Use the included subtitle sample. Find the overlapping cue, fix its timestamp and upload the file again.",
+    "color": "#d65330"
+  },
+  {
+    "id": "circuit-game",
+    "title": "Circuit puzzle",
+    "name": "Switchyard",
+    "category": "Creative",
+    "level": "Build",
+    "mode": "full",
+    "live": true,
+    "route": "/",
+    "summary": "Rotate track tiles to connect two terminals and solve three original puzzles.",
+    "tags": [
+      "Game state",
+      "Keyboard play",
+      "Graph traversal",
+      "CSS Modules"
+    ],
+    "task": "Rotate the tiles until the signal reaches the opposite terminal. Try the next board or replay the first.",
+    "color": "#2f7473"
+  },
+  {
+    "id": "docs",
+    "title": "Documentation site",
+    "name": "Relay",
+    "category": "Publishing",
+    "level": "Start",
+    "mode": "html",
+    "live": true,
+    "route": "/guide/events/receive",
+    "summary": "Follow a recording API guide, inspect a payload and browse its RSS feed.",
+    "tags": [
+      "Catch-all route",
+      "RSS",
+      "Custom 404"
+    ],
+    "task": "Open the sample event, then follow Replay a take. Use the wordmark to return to the index.",
+    "color": "#3752b9"
+  },
+  {
+    "id": "offline-pantry",
+    "title": "Offline pantry",
+    "name": "Larder",
+    "category": "Workspaces",
+    "level": "Deep dive",
+    "mode": "full",
+    "live": false,
+    "route": "/stock",
+    "summary": "Update a shopping list through a network outage and an offline reload.",
+    "tags": [
+      "Service worker",
+      "IndexedDB",
+      "Offline UI"
+    ],
+    "task": "Use a production build. Wait for Offline copy ready, disconnect, change a count and reload.",
+    "color": "#49602c"
+  },
+  {
+    "id": "museum",
+    "title": "Museum guide",
+    "name": "Forma",
+    "category": "Publishing",
+    "level": "Start",
+    "mode": "html",
+    "live": true,
+    "route": "/",
+    "summary": "Walk a design exhibition in English and Spanish with links you can share.",
+    "tags": [
+      "Localization",
+      "Nested routes",
+      "Static export"
+    ],
+    "task": "Open the first object label and switch languages. The link keeps you on the same object.",
+    "color": "#276377"
+  },
+  {
+    "id": "book-club",
+    "title": "Community bookshelf",
+    "name": "Dog-ear",
+    "category": "Workspaces",
+    "level": "Build",
+    "mode": "html",
+    "live": false,
+    "route": "/",
+    "summary": "Recommend a book and refresh a shared list after a server-side write.",
+    "tags": [
+      "Cache invalidation",
+      "SQLite",
+      "Native forms"
+    ],
+    "task": "Add a title from the recommendation form. Return to the public shelf from a second window and find it there.",
+    "color": "#9e392a"
+  },
+  {
+    "id": "shipping-api",
+    "title": "Shipping console",
+    "name": "Waybill",
+    "category": "Commerce",
+    "level": "Deep dive",
+    "mode": "full",
+    "live": false,
+    "route": "/",
+    "summary": "Create parcels, retry a request safely and handle a stale update.",
+    "tags": [
+      "Route handlers",
+      "Idempotency",
+      "ETags"
+    ],
+    "task": "Create a parcel, retry the same request and check its ID. Advance the parcel to its next state.",
+    "color": "#257971"
+  },
+  {
+    "id": "csv-import",
+    "title": "CSV importer",
+    "name": "Tally",
+    "category": "Data",
+    "level": "Build",
+    "mode": "full",
+    "live": true,
+    "route": "/",
+    "summary": "Review a statement locally and separate valid rows from duplicates and errors.",
+    "tags": [
+      "Local files",
+      "Validation",
+      "Papa Parse"
+    ],
+    "task": "Load the sample statement and import the ready rows. Review the rows that need attention.",
+    "color": "#17695d"
+  },
+  {
+    "id": "team-inbox",
+    "title": "Team inbox",
+    "name": "Daylight",
+    "category": "Workspaces",
+    "level": "Deep dive",
+    "mode": "full",
+    "live": false,
+    "route": "/",
+    "summary": "Switch fictional accounts and enforce team and reply permissions on the server.",
+    "tags": [
+      "Session cookies",
+      "Roles",
+      "Action forms"
+    ],
+    "task": "Write a reply as Mara, then switch to Pax. The same inbox becomes read-only.",
+    "color": "#026d83"
+  },
+  {
+    "id": "job-board",
+    "title": "Job directory",
+    "name": "Studio List",
+    "category": "Data",
+    "level": "Start",
+    "mode": "html",
+    "live": false,
+    "route": "/",
+    "summary": "Search 5,000 listings with real URLs, pagination and a public data cache.",
+    "tags": [
+      "GET forms",
+      "Cached loaders",
+      "Pagination"
+    ],
+    "task": "Search for designer, change the sort order, follow a job link and use Back to restore your search.",
+    "color": "#455721"
+  }
+]

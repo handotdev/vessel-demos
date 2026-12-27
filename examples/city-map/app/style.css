@@ -1,0 +1,203 @@
+:root {
+  --paper: #f7f7ef;
+  --text: #182f2a;
+  --brand: #204b40;
+  --line: #d8ddd4;
+  --muted: #54645d;
+  --tint: #e5f1e9;
+}
+.wrap {
+  width: min(1360px, 94%);
+  padding-bottom: 2rem;
+}
+.bar {
+  min-height: 70px;
+}
+.rose {
+  display: block;
+  width: 30px;
+  height: 30px;
+  background: var(--brand);
+  clip-path: polygon(50% 0, 60% 39%, 100% 50%, 60% 61%, 50% 100%, 40% 61%, 0 50%, 40% 39%);
+}
+.top {
+  padding: 1.7rem 0;
+}
+.top h1 {
+  font-size: clamp(2.1rem, 3vw, 3rem);
+  letter-spacing: -0.05em;
+}
+.top button {
+  font-size: 0.88rem;
+  border-radius: 40px;
+  padding: 0.52rem 0.95rem;
+  min-height: 38px;
+}
+.dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1px solid #fff9;
+  border-radius: 100%;
+}
+.k0 {
+  fill: #bb542e;
+  background: #bb542e;
+}
+.k1 {
+  fill: #355aa8;
+  background: #355aa8;
+}
+.k2 {
+  fill: #247446;
+  background: #247446;
+}
+.k3 {
+  fill: #8557a6;
+  background: #8557a6;
+}
+.mapFrame {
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr);
+  overflow: hidden;
+}
+.sidebar {
+  border-right: 1px solid var(--line);
+  padding: 1.2rem;
+  min-width: 0;
+}
+.sidebar input {
+  width: 100%;
+}
+.sidebar > p {
+  margin: 1rem 0 0.55rem;
+}
+.list {
+  display: grid;
+  gap: 0.35rem;
+}
+.place {
+  padding: 0.82rem;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  text-align: left;
+  gap: 0.8rem;
+  min-height: 64px;
+  border-color: transparent;
+}
+.place[aria-pressed='true'] {
+  background: var(--tint);
+  color: var(--brand);
+  border-color: #abceb9;
+}
+.place small {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+  margin-top: 0.16rem;
+}
+.pages {
+  margin-top: 1rem;
+}
+.controls,
+.selected {
+  padding: 0.95rem 1.45rem;
+}
+.controls button,
+.pages button {
+  min-height: 35px;
+  padding: 0.45rem 0.7rem;
+}
+.controls .mono {
+  font-size: 0.88rem;
+}
+.map {
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.city {
+  width: 100%;
+  aspect-ratio: 1000/650;
+  touch-action: none;
+  background: #f1efe2;
+  cursor: grab;
+  margin: auto;
+}
+.city:active {
+  cursor: grabbing;
+}
+.pin {
+  stroke: white;
+  stroke-width: 1.4;
+  cursor: pointer;
+}
+.pin:hover {
+  stroke: #232f29;
+  stroke-width: 3;
+}
+.city text {
+  font: bold 23px var(--book);
+  fill: #404c40;
+  paint-order: stroke;
+  stroke: #f8f8ef;
+  stroke-width: 5px;
+  letter-spacing: 0.05em;
+}
+.target {
+  pointer-events: none;
+}
+.selected {
+  display: grid;
+  gap: 0.25rem;
+}
+.selected h2 {
+  font-size: 1.42rem;
+}
+@media (max-width: 910px) {
+  .mapFrame {
+    grid-template-columns: 1fr;
+  }
+  .map {
+    order: -1;
+  }
+  .sidebar {
+    border-top: 1px solid var(--line);
+    border-right: none;
+  }
+  .list {
+    grid-template-columns: 1fr 1fr;
+  }
+  .place {
+    gap: 0.45rem;
+    padding: 0.6rem;
+  }
+  .top .actions {
+    gap: 0.4rem;
+  }
+  .top button {
+    font-size: 0.84rem;
+    min-height: 32px;
+    padding: 0.48rem 0.65rem;
+  }
+  .controls,
+  .selected {
+    padding: 0.8rem 1rem;
+  }
+  .top {
+    padding: 1.35rem 0;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+  }
+}
+@media (max-width: 550px) {
+  .list {
+    grid-template-columns: 1fr;
+  }
+  .bar .fine {
+    display: none;
+  }
+}

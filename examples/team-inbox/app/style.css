@@ -1,0 +1,153 @@
+:root {
+  --paper: #f6f7fa;
+  --text: #1c293c;
+  --brand: #075c66;
+  --tint: #dff2ee;
+  --muted: #536371;
+  --line: #dbe2e5;
+}
+.wrap {
+  max-width: 1150px;
+}
+.sun {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(#ed8928 0 12deg, transparent 12deg 24deg),
+    radial-gradient(circle, #ed8928 46%, transparent 47%);
+}
+.bar {
+  min-height: 70px;
+}
+.account {
+  padding: 2rem 0 1.6rem;
+}
+.account h1 {
+  font-size: 2.38rem;
+  margin-top: 0.35rem;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  min-height: 570px;
+  box-shadow: 0 3px 9px #25445b07;
+}
+.threads {
+  padding: 1.2rem 1rem;
+  border-right: 1px solid var(--line);
+}
+.threads input {
+  width: 100%;
+  margin-bottom: 1rem;
+}
+.threads a {
+  display: flex;
+  gap: 0.8rem;
+  text-decoration: none;
+  color: inherit;
+  padding: 1rem 0.8rem;
+  border-radius: 10px;
+}
+.threads a:hover {
+  background: var(--paper);
+}
+.threads a[aria-current='page'] {
+  background: var(--tint);
+  color: var(--brand);
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  background: #f6e6d6;
+  color: #8a4221;
+  font-size: 0.85rem;
+  font-weight: 650;
+  flex-shrink: 0;
+}
+.threads a:nth-child(3) .avatar {
+  background: #ece5ff;
+  color: #5934a3;
+}
+.threads a:nth-child(4) .avatar {
+  background: #e7edf7;
+  color: #36548e;
+}
+.subject {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-top: 0.22rem;
+}
+.thread h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin-bottom: 0.6rem;
+}
+.bubble {
+  background: var(--paper);
+  border-radius: 1px 14px 14px 14px;
+  padding: 1.3rem;
+  max-width: 88%;
+  align-self: flex-start;
+  overflow-wrap: anywhere;
+}
+.bubble strong {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.91rem;
+}
+.bubble p {
+  white-space: pre-wrap;
+}
+.replies {
+  flex: 1;
+}
+.response {
+  align-self: flex-end;
+  background: var(--tint);
+  border-radius: 14px 1px 14px 14px;
+}
+.notice {
+  background: #fff4df;
+  padding: 1rem;
+  border-radius: 10px;
+}
+@media (max-width: 760px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+  .threads {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 0.9rem;
+  }
+  .threads a {
+    padding: 0.6rem 0.5rem;
+    align-items: center;
+  }
+  .threads input {
+    margin-bottom: 0.5rem;
+  }
+  .threads .subject {
+    margin: 0;
+  }
+  .account {
+    padding: 1.5rem 0 1.25rem;
+  }
+  .account select {
+    min-width: 0;
+    flex: 1;
+  }
+  .account form {
+    width: 100%;
+  }
+  .thread {
+    gap: 0.8rem;
+  }
+  .bubble {
+    max-width: 100%;
+  }
+}

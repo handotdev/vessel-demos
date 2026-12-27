@@ -1,0 +1,100 @@
+:root {
+  --brand: #114b56;
+  --paper: #f2f6f5;
+  --muted: #556a6c;
+  --text: #162e33;
+  --line: #d4dfdf;
+  --tint: #d8eee9;
+  --soft: 12px;
+}
+.wrap {
+  max-width: 1150px;
+}
+.bar {
+  min-height: 70px;
+}
+.mark {
+  background: #ddfa7d;
+  color: var(--text);
+  border-radius: 7px;
+  font-size: 1.3rem;
+  width: 31px;
+  height: 31px;
+}
+.lead {
+  padding: 2rem 0;
+  gap: 0.6rem;
+}
+.lead h1 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+}
+.desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 1.2rem;
+  align-items: start;
+}
+.pad,
+.terminal {
+  padding: clamp(1.15rem, 2.3vw, 1.7rem);
+}
+h2 {
+  font-size: 1.28rem;
+  overflow-wrap: anywhere;
+}
+.parcel {
+  text-align: left;
+  justify-content: space-between;
+  gap: 0.7rem;
+  padding: 0.9rem 0.7rem;
+  overflow-wrap: anywhere;
+}
+.parcel small {
+  font-weight: 400;
+}
+.terminal {
+  background: #112c30;
+  color: #e4f3ee;
+  border-radius: var(--soft);
+  min-height: 345px;
+}
+.terminal h2 {
+  font-size: 1rem;
+}
+.terminal pre,
+.terminal small {
+  font: 0.9rem/1.6 var(--mono);
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.terminal small,
+.terminal [role='status'] {
+  color: #dcf897;
+}
+.terminal hr {
+  border: 0;
+  border-top: 1px solid #456065;
+  width: 100%;
+  margin: 0.35rem 0;
+}
+.panel .actions > * {
+  flex: auto;
+}
+@media (max-width: 800px) {
+  .desk {
+    grid-template-columns: 1fr;
+  }
+  .desk > div {
+    display: contents;
+  }
+  .desk > div > section {
+    order: 3;
+  }
+  .terminal pre {
+    font-size: 0.83rem;
+  }
+  .lead {
+    padding-bottom: 1.4rem;
+  }
+}

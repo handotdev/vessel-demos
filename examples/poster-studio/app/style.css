@@ -1,0 +1,177 @@
+:root {
+  --brand: #5031c5;
+  --paper: #f7f7f9;
+  --text: #262631;
+  --muted: #5e5f71;
+  --line: #dcdce4;
+  --soft: 12px;
+}
+.wrap {
+  width: min(1370px, 95%);
+  padding-bottom: 2rem;
+}
+.bar {
+  min-height: 60px;
+  padding: 1rem 0;
+}
+.wordmark {
+  font-size: 1.4rem;
+}
+.cut {
+  width: 30px;
+  height: 28px;
+  background: linear-gradient(90deg, #ff613d 50%, #5e47dc 50%);
+  clip-path: polygon(0 0, 50% 22%, 100% 0, 100% 100%, 50% 78%, 0 100%);
+}
+.tools {
+  padding: 1.4rem 0;
+}
+.tools h1 {
+  font-size: 2rem;
+}
+.artboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 288px;
+  overflow: hidden;
+}
+.surface {
+  background: radial-gradient(#23243b1f 1px, transparent 1px) #eeeef3;
+  background-size: 16px 16px;
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+  padding: 1.4rem;
+  align-content: center;
+}
+.forms {
+  padding: 0.35rem;
+  box-shadow: 0 3px 7px #0b12230d;
+  border-radius: 12px;
+  background: white;
+  gap: 0.25rem;
+}
+.forms button {
+  min-height: 32px;
+  border-color: transparent;
+  font-size: 0.9rem;
+  padding: 0.4rem 0.75rem;
+}
+.form {
+  display: block;
+  width: 15px;
+  height: 15px;
+  background: var(--text);
+}
+.Circle {
+  border-radius: 50%;
+}
+.Triangle {
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.Arch {
+  border-radius: 8px 8px 0 0;
+}
+.canvas {
+  display: block;
+  width: min(100%, max(575px, calc((100dvh - 350px) * 1.5)));
+  touch-action: none;
+  box-shadow: 0 7px 28px #24263826;
+  user-select: none;
+}
+.canvas path {
+  cursor: grab;
+}
+.canvas path:active {
+  cursor: grabbing;
+}
+.canvas path:first-child {
+  cursor: default;
+}
+.handle {
+  pointer-events: none;
+}
+aside {
+  padding: 1.5rem;
+  border-left: 1px solid var(--line);
+}
+aside h2 {
+  font-size: 0.98rem;
+}
+.palette {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+.palette button {
+  border-radius: 50%;
+  width: 37px;
+  min-height: 37px;
+  border: 1px solid #1112;
+  padding: 0;
+}
+.palette button[aria-pressed='true'] {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+.coords {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  font: 0.9rem var(--mono);
+  padding-bottom: 0.8rem;
+}
+.coords span,
+.swatch {
+  padding: 0.5rem 0.7rem;
+  background: var(--paper);
+  border-radius: 6px;
+}
+.swatch {
+  font-size: 0.9rem;
+}
+@media (max-width: 860px) {
+  .artboard {
+    grid-template-columns: 1fr;
+  }
+  .surface {
+    padding: 1rem;
+    gap: 1rem;
+  }
+  .forms {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .forms button {
+    justify-content: start;
+  }
+  .canvas {
+    width: 100%;
+  }
+  aside {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+    padding: 1rem;
+  }
+  .wrap {
+    width: 92%;
+  }
+  .tools {
+    padding: 1.15rem 0;
+  }
+  .tools .actions button {
+    padding: 0.6rem 0.8rem;
+  }
+  .coords {
+    grid-template-columns: repeat(4, 1fr);
+    font-size: 0.77rem;
+  }
+  .coords span {
+    padding: 0.5rem 0.35rem;
+  }
+  .bar .mono {
+    font-size: 0.76rem;
+  }
+  .surface p {
+    font-size: 0.8rem;
+  }
+}

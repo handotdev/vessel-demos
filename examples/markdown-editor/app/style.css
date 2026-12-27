@@ -1,0 +1,141 @@
+:root {
+  --paper: #f6f4f0;
+  --text: #2a2928;
+  --brand: #713535;
+  --tint: #f9e9e5;
+  --line: #dfdad4;
+  --muted: #655c57;
+  --soft: 12px;
+  --heading: var(--book);
+}
+.wrap {
+  width: min(1320px, 94%);
+}
+.bar {
+  min-height: 68px;
+}
+.wordmark {
+  font: 600 1.7rem var(--book);
+}
+.pageIcon {
+  background: var(--brand);
+  height: 29px;
+  width: 22px;
+  border-radius: 3px 8px 3px 3px;
+  border-left: 4px double var(--paper);
+  transform: rotate(8deg);
+}
+.title {
+  padding: 1.75rem 0 1.25rem;
+}
+.title h1 {
+  font-size: 2.6rem;
+  font-weight: 400;
+  margin-top: 0.25rem;
+}
+.title .actions {
+  gap: 1rem;
+}
+.folio {
+  overflow: hidden;
+  box-shadow: 0 4px 16px #34230a06;
+}
+.toolbar {
+  border-bottom: 1px solid var(--line);
+  padding: 0.75rem 1rem;
+}
+.toolbar button {
+  min-height: 34px;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+}
+.toolbar .fine {
+  padding-left: 0.45rem;
+}
+.panes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.panes.split {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+}
+.panes textarea,
+.rendered {
+  height: clamp(400px, calc(100dvh - 355px), 780px);
+  border: none;
+  background: #fffcf7;
+  resize: none;
+  padding: clamp(1.2rem, 2.8vw, 2.5rem);
+  font: 15px/1.8 var(--mono);
+  border-radius: 0;
+  min-width: 0;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.panes :focus-visible {
+  outline-offset: -3px;
+}
+.rendered {
+  background: white;
+  font: 1.14rem/1.65 var(--book);
+}
+.split .rendered {
+  border-left: 1px solid var(--line);
+}
+.rendered > * {
+  margin-bottom: 1rem;
+}
+.documentTitle {
+  font-size: 2.15rem;
+  font-weight: 400;
+}
+.rendered h3 {
+  font-size: 1.4rem;
+  margin: 1.5rem 0 0.6rem;
+}
+.rendered blockquote {
+  border-left: 3px solid var(--brand);
+  padding: 0.5rem 0 0.5rem 1rem;
+  color: var(--brand);
+  font-style: italic;
+}
+.warning {
+  background: var(--tint);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+.warning pre,
+.rendered pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 220px;
+  overflow: auto;
+}
+.hint {
+  margin-top: 1rem;
+}
+@media (max-width: 760px) {
+  .panes.split {
+    grid-template-columns: 1fr;
+  }
+  .panes.split > * {
+    height: 340px;
+  }
+  .split .rendered {
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+  .toolbar {
+    gap: 0.6rem;
+  }
+  .title {
+    padding: 1.3rem 0 1rem;
+  }
+  .panes textarea {
+    font-size: 16px;
+  }
+  .wrap {
+    width: 92%;
+  }
+}

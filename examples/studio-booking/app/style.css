@@ -1,0 +1,146 @@
+:root {
+  --paper: #f7f2e8;
+  --text: #392e24;
+  --brand: #843f26;
+  --tint: #f3e1d2;
+  --line: #dfd7c9;
+  --muted: #655c52;
+  --surface: #fffdf7;
+  --heading: var(--book);
+  --soft: 6px;
+}
+.wrap {
+  max-width: 1060px;
+}
+.wheel {
+  background: repeating-radial-gradient(
+    ellipse at 54% 55%,
+    var(--brand) 0 2px,
+    transparent 3px 5px
+  );
+  width: 34px;
+  height: 34px;
+  border-radius: 100%;
+}
+.wordmark {
+  font: bold 1.45rem var(--book);
+}
+.welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.lead {
+  width: min(535px, 100%);
+}
+h1,
+h2 {
+  font-weight: 400;
+}
+h1 {
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+}
+.still {
+  display: flex;
+  align-items: end;
+  height: 176px;
+  min-width: 305px;
+  position: relative;
+  margin-right: 2rem;
+  isolation: isolate;
+}
+.still:after {
+  content: '';
+  position: absolute;
+  inset: auto -5% -7px;
+  height: 18px;
+  background: #ddd1bc;
+  border-radius: 100%;
+  z-index: -2;
+}
+.still span {
+  background: linear-gradient(95deg, #b86443, #db8d6a 56%, #a85739);
+  height: 108px;
+  width: 117px;
+  border-radius: 13% 13% 44% 44%/28% 28% 75% 75%;
+}
+.still span:nth-child(2) {
+  height: 160px;
+  border-radius: 47% 47% 30% 30%;
+  width: 121px;
+  background: repeating-linear-gradient(8deg, #819380 0 14px, #6c806e 15px 19px);
+  margin-left: -16px;
+  z-index: -1;
+}
+.still span:nth-child(2):before {
+  content: '';
+  display: block;
+  background: #809480;
+  width: 55px;
+  height: 23px;
+  margin: -12px auto 0;
+  border-radius: 10%;
+}
+.still span:last-child {
+  width: 121px;
+  height: 62px;
+  border-radius: 6px 6px 47px 47px;
+  background: #d7a34d;
+  margin-left: -24px;
+}
+.session {
+  display: grid;
+  align-items: center;
+  gap: 1rem;
+  grid-template-columns: 115px 1fr auto;
+  padding: 1.45rem;
+}
+.session .actions {
+  gap: 0.5rem;
+}
+.session input {
+  width: 135px;
+}
+.time {
+  color: var(--brand);
+  font-weight: 600;
+}
+.info {
+  display: grid;
+  gap: 0.32rem;
+}
+.info p.muted {
+  font-size: 0.9rem;
+}
+.notice {
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-left: 3px solid currentColor;
+  background: var(--tint);
+}
+@media (max-width: 860px) {
+  .still {
+    display: none;
+  }
+  .session {
+    grid-template-columns: 1fr;
+  }
+  .session .tag {
+    justify-self: start;
+  }
+  .session input {
+    width: 140px;
+  }
+  .session .actions > * {
+    flex: auto;
+  }
+  .session .actions input {
+    width: 100%;
+  }
+  .session .actions label {
+    flex-basis: 120px;
+  }
+  .info .kicker {
+    display: none;
+  }
+}

@@ -1,0 +1,268 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f9f6ee;
+  color: #37271c;
+  font:
+    18px/1.45 Georgia,
+    serif;
+}
+.room {
+  width: min(91%, 1200px);
+  margin: 0 auto 60px;
+}
+header,
+.mark,
+.intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+header {
+  padding: 22px 0;
+  border-bottom: 1px solid;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+.mark {
+  font: bold 32px Georgia;
+  letter-spacing: -2px;
+  text-decoration: none;
+  color: #932d20;
+}
+.mark i {
+  width: 24px;
+  height: 30px;
+  display: block;
+  background: #932d20;
+  clip-path: polygon(
+    0 0,
+    60% 0,
+    60% 36%,
+    100% 36%,
+    100% 100%,
+    0 100%,
+    0 0,
+    67% 0,
+    100% 30%,
+    67% 30%,
+    67% 0
+  );
+}
+.add {
+  display: inline-block;
+  font:
+    bold 16px Arial,
+    sans-serif;
+  color: #fff8ea;
+  background: #932d20;
+  padding: 14px 18px;
+  border-radius: 7px;
+  text-decoration: none;
+  cursor: pointer;
+  border: 0;
+}
+.add:hover {
+  background: #632411;
+}
+:focus-visible {
+  outline: 3px solid #872b23;
+  outline-offset: 4px;
+}
+.intro {
+  margin: 46px 0;
+  align-items: end;
+}
+.intro p {
+  margin: 0;
+}
+h1 {
+  margin: 0 0 0 -0.045em;
+  letter-spacing: -0.07em;
+  font: normal clamp(54px, 7.1vw, 102px) / 1 Georgia;
+}
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 42px 28px;
+}
+article {
+  overflow-wrap: anywhere;
+}
+.stage {
+  padding: 38px 0;
+  display: grid;
+  place-items: center;
+  background: #ece7d9;
+}
+.book {
+  position: relative;
+  width: 58%;
+  aspect-ratio: 0.71;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 9% 7% 7% 9%;
+  justify-content: space-between;
+  box-shadow:
+    5px 10px 12px #3f260f47,
+    2px 2px #f5efe2,
+    3px 4px #402000;
+  overflow: hidden;
+  color: #fdf3c7;
+  background: #214a43;
+  transform: rotate(-4deg);
+}
+.spine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0004, #fff2 3%, #0002 5%, transparent 7%);
+  border: 3px double currentColor;
+}
+.book span {
+  font-size: clamp(18px, 2vw, 30px);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.book i {
+  width: 48%;
+  aspect-ratio: 1;
+  background: repeating-radial-gradient(circle, currentColor 0 3px, transparent 4px 7px);
+  border-radius: 50%;
+}
+.book small {
+  font: 14px Arial;
+  overflow: hidden;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-binding='5'] {
+  background: #edb94c;
+  color: #402319;
+  transform: rotate(5deg);
+}
+[data-binding='5'] i {
+  border-radius: 100% 0;
+  background: currentColor;
+}
+[data-binding='4'] {
+  background: #922f24;
+  transform: rotate(-2deg);
+}
+[data-binding='4'] i {
+  border-radius: 0;
+  background: repeating-linear-gradient(40deg, currentColor 0 4px, transparent 4px 7px);
+}
+[data-binding='3'] {
+  background: #2d3e66;
+}
+[data-binding='2'] {
+  background: #dbc8eb;
+  color: #262339;
+  transform: rotate(4deg);
+}
+[data-binding='1'] {
+  background: #bcd0a9;
+  color: #183625;
+}
+h2 {
+  font-size: 28px;
+  letter-spacing: -0.04em;
+  margin: 16px 0 0;
+  line-height: 1.15;
+}
+.author {
+  font:
+    15px Arial,
+    sans-serif;
+  color: #854637;
+  margin: 8px 0;
+}
+.form {
+  max-width: 590px;
+  margin: 48px auto;
+}
+.form h1 {
+  margin-top: 32px;
+}
+form {
+  display: grid;
+  gap: 20px;
+}
+label {
+  font: bold 16px Arial;
+}
+input,
+textarea {
+  margin-top: 8px;
+  width: 100%;
+  display: block;
+  padding: 12px;
+  border: 1px solid #826f5d;
+  background: #fffdf8;
+  font: 18px Georgia;
+  color: #37271c;
+  border-radius: 5px;
+  resize: vertical;
+}
+[role='alert'] {
+  color: #932d20;
+}
+@media (max-width: 850px) {
+  .shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .intro {
+    align-items: start;
+    flex-direction: column;
+    margin: 28px 0;
+  }
+  .book span {
+    font-size: 3vw;
+  }
+}
+@media (max-width: 570px) {
+  .shelf {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .book {
+    max-width: 225px;
+    padding: 32px 20px 20px 26px;
+  }
+  .book span {
+    font-size: clamp(20px, 6vw, 28px);
+  }
+  .add {
+    font-size: 14px;
+    padding: 13px 10px;
+  }
+  .mark {
+    font-size: 24px;
+    gap: 6px;
+    letter-spacing: -1px;
+  }
+  header {
+    padding: 14px 0;
+  }
+  .mark i {
+    display: none;
+  }
+  .intro h1 {
+    font-size: 13vw;
+  }
+  header .add {
+    font-size: 13px;
+  }
+}

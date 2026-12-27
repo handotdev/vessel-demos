@@ -1,0 +1,9 @@
+.work
+.site
+**/dist
+**/.vessel
+**/.data
+**/package-lock.json
+**/public/*.svg
+
+examples/*/README.md

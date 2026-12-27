@@ -1,0 +1,107 @@
+:root {
+  --paper: #faf8f0;
+  --surface: #f1eddf;
+  --brand: #1c5147;
+  --text: #173b38;
+  --muted: #506158;
+  --line: #d7d5c4;
+  --heading: var(--book);
+  --soft: 3px;
+}
+.wrap {
+  width: min(1110px, 92%);
+}
+.wordmark {
+  font: bold 1.8rem var(--book);
+}
+.bar a {
+  text-decoration: none;
+}
+.peak {
+  display: block;
+  width: 39px;
+  height: 28px;
+  background: var(--brand);
+  clip-path: polygon(0 100%, 40% 0, 65% 72%, 80% 35%, 100% 100%);
+}
+h1,
+h2 {
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+h1 {
+  font-size: clamp(2.8rem, 6vw, 5.4rem);
+}
+.heading {
+  align-items: end;
+  padding: 2.1rem 0 1.6rem;
+}
+.heading .lead {
+  padding: 0;
+}
+.heading .row {
+  margin-bottom: 0.6rem;
+  font-size: 0.94rem;
+}
+.hero {
+  width: 100%;
+  height: clamp(215px, 30vw, 365px);
+  object-fit: cover;
+}
+.copy {
+  display: grid;
+  grid-template-columns: 1fr minmax(260px, 32%);
+  gap: 9%;
+  padding: 2.5rem 0;
+}
+.copy article {
+  font: 1.22rem/1.65 var(--book);
+}
+.copy article h2 {
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+}
+.copy a {
+  margin-top: 1rem;
+}
+.estimate {
+  gap: 0.85rem;
+}
+.estimate output {
+  font: 2.4rem var(--book);
+  color: var(--brand);
+}
+.estimate label {
+  gap: 0.4rem;
+}
+.estimate input {
+  width: 100%;
+  margin: 0;
+}
+.entry {
+  color: inherit;
+  text-decoration: none;
+}
+.entry img {
+  width: 100%;
+  height: 225px;
+  object-fit: cover;
+}
+.entry:hover b {
+  text-decoration: underline;
+}
+.entry h2 {
+  font-size: 2.1rem;
+}
+@media (max-width: 720px) {
+  .copy {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+  }
+  .heading {
+    gap: 0.4rem;
+    padding-bottom: 1rem;
+  }
+  .copy article {
+    font-size: 1.12rem;
+  }
+}

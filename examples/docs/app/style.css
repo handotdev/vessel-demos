@@ -1,0 +1,154 @@
+:root {
+  --brand: #2249b3;
+  --paper: #fcfcff;
+  --tint: #eef2ff;
+}
+.bar a {
+  color: var(--text);
+  text-decoration: none;
+}
+.bar a:hover {
+  text-decoration: underline;
+}
+.wordmark {
+  font-size: 1.5rem;
+}
+.wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 2.25rem;
+}
+.wave i {
+  width: 4px;
+  height: 12px;
+  border-radius: 4px;
+  background: var(--brand);
+}
+.wave i:nth-child(2) {
+  height: 27px;
+}
+.wave i:nth-child(3) {
+  height: 19px;
+}
+.wave i:nth-child(4) {
+  height: 32px;
+}
+.version {
+  font: 0.84rem var(--mono);
+  border: 1px solid var(--line);
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+}
+.guideGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+.guide {
+  text-decoration: none;
+  color: var(--text);
+  background: linear-gradient(130deg, #fff, #f4f5ff);
+}
+.guide:hover {
+  border-color: var(--brand);
+}
+.guide b {
+  color: var(--brand);
+  margin-top: auto;
+}
+.reader {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) 170px;
+  gap: clamp(1.6rem, 5vw, 5rem);
+  padding-top: 3.5rem;
+}
+.reader nav {
+  display: grid;
+  align-content: start;
+  gap: 0.2rem;
+}
+.reader nav p {
+  color: var(--muted);
+  padding: 0.2rem 0.65rem 1rem;
+}
+.reader nav a {
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-decoration: none;
+  padding: 0.48rem 0.65rem;
+}
+.reader nav :is(a:hover, [aria-current='page']) {
+  background: var(--tint);
+  color: var(--brand);
+}
+.reader h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+.reader h2 {
+  margin-top: 1rem;
+  font-size: 1.45rem;
+}
+.reader .subtitle {
+  font-size: 1.22rem;
+  color: var(--muted);
+}
+.code {
+  color: #d7f8eb;
+  background: #151c33;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.code .split {
+  font: 0.85rem var(--mono);
+  color: #c1c9ee;
+  border-bottom: 1px solid #ffffff28;
+  padding: 0.8rem 1.3rem;
+}
+pre {
+  margin: 0;
+  padding: 1.3rem;
+  font-size: 0.93rem;
+  overflow: auto;
+}
+details {
+  border-left: 3px solid var(--brand);
+  background: var(--tint);
+  padding: 1rem 1.25rem;
+  border-radius: 0 8px 8px 0;
+}
+details p {
+  padding-top: 0.7rem;
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding-top: 1.6rem;
+  margin-top: 1.8rem;
+}
+@media (max-width: 1000px) {
+  .reader {
+    grid-template-columns: 180px minmax(0, 1fr);
+  }
+  .reader .outline {
+    display: none;
+  }
+  .guideGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 680px) {
+  .reader {
+    grid-template-columns: 1fr;
+    padding-top: 1.5rem;
+  }
+  .reader .sidebar {
+    order: 2;
+  }
+  .guideGrid {
+    grid-template-columns: 1fr;
+  }
+  .bar nav {
+    font-size: 0.9rem;
+  }
+}

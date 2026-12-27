@@ -1,0 +1,162 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #102b33;
+  font:
+    18px/1.4 'Helvetica Neue',
+    Arial,
+    sans-serif;
+  background: #f5f5f3;
+}
+.hall {
+  width: min(91%, 1260px);
+  margin: auto;
+  padding-bottom: 70px;
+}
+header,
+.title,
+nav,
+h2,
+.spanish {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+header {
+  border-bottom: 1px solid;
+  padding: 18px 0;
+  font-size: 14px;
+  line-height: 1.25;
+}
+header > a {
+  font-weight: 700;
+  font-size: 38px;
+  letter-spacing: -2.5px;
+  text-decoration: none;
+}
+header > a span {
+  color: #c13e18;
+  margin-left: 4px;
+}
+a {
+  color: inherit;
+  text-underline-offset: 5px;
+}
+a:hover {
+  color: #9c3613;
+}
+a:focus-visible {
+  outline: 3px solid #9c3613;
+  outline-offset: 4px;
+}
+.title {
+  margin: 44px 0;
+  align-items: end;
+  flex-wrap: wrap;
+}
+h1 {
+  font-size: clamp(52px, 7.3vw, 110px);
+  letter-spacing: -0.07em;
+  line-height: 0.95;
+  margin: 0 0 0 -0.05em;
+  font-weight: 450;
+}
+i,
+.spanish {
+  font-family: Georgia, serif;
+  color: #346773;
+}
+.title p {
+  margin: 0;
+}
+.objects {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.objects a {
+  display: block;
+  text-decoration: none;
+}
+.objects a:hover {
+  text-decoration: underline;
+}
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+h2,
+.objects .spanish {
+  display: flex;
+  font-size: 26px;
+  letter-spacing: -0.04em;
+  margin: 0;
+  font-weight: 500;
+  padding: 12px 0;
+  border-bottom: 1px solid #bbc4c8;
+}
+.spanish small {
+  font:
+    16px Arial,
+    sans-serif;
+  letter-spacing: 0;
+}
+.label {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+  margin-top: 42px;
+  align-items: center;
+}
+nav {
+  border-bottom: 1px solid #bbc4c8;
+  padding-bottom: 18px;
+  margin-bottom: 40px;
+  font-size: 16px;
+}
+.note {
+  font:
+    26px/1.45 Georgia,
+    serif;
+  margin: 32px 0;
+}
+@media (max-width: 760px) {
+  .title {
+    margin: 28px 0;
+  }
+  .title p {
+    font-size: 15px;
+  }
+  .objects,
+  .label {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .note {
+    font-size: 22px;
+  }
+  header {
+    font-size: 12px;
+  }
+  header > a {
+    font-size: 32px;
+  }
+  .label {
+    margin-top: 20px;
+    gap: 22px;
+  }
+  .label img {
+    max-height: 45vh;
+    object-fit: contain;
+  }
+  nav {
+    margin-bottom: 24px;
+  }
+  h1 {
+    font-size: clamp(42px, 12vw, 66px);
+  }
+}

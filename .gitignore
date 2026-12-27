@@ -1,0 +1,16 @@
+node_modules/
+.data/
+.env*
+.vessel/
+.vercel/
+.work/
+.site/
+coverage/
+dist/
+playwright-report/
+test-results/
+*.log
+*.sqlite*
+*.db
+*.tsbuildinfo
+.DS_Store

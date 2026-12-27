@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 512">
+<defs><linearGradient id="lacquer"><stop stop-color="#932407"/><stop offset=".23" stop-color="#ff713c"/><stop offset=".42" stop-color="#fb5028"/><stop offset="1" stop-color="#a82706"/></linearGradient>
+<linearGradient id="metal"><stop stop-color="#655449"/><stop offset=".46" stop-color="#fff2c6"/><stop offset=".8" stop-color="#d18b59"/><stop offset="1" stop-color="#6e4a24"/></linearGradient></defs>
+<rect width="460" height="512" fill="#ecd3c1"/><ellipse cx="260" cy="441" rx="153" ry="17" fill="#873c27" opacity=".28"/>
+<path d="M117 433Q122 412 167 404Q205 397 220 365H242Q255 397 293 404Q338 412 343 433V439Q230 457 117 439Z" fill="url(#lacquer)"/>
+<rect x="221" y="175" width="20" height="215" fill="url(#metal)"/>
+<ellipse cx="230" cy="235" rx="165" ry="28" fill="#962206"/>
+<ellipse cx="230" cy="232" rx="152" ry="24" fill="#ffd788"/>
+<circle cx="230" cy="226" r="33" fill="#fff7eb"/>
+<path d="M65 235A165 165 0 0 1 395 235Q230 251 65 235Z" fill="url(#lacquer)"/>
+<path d="M123 153Q139 119 184 110" fill="none" stroke="#ffb599" stroke-width="11" stroke-linecap="round" opacity=".54"/>
+</svg>

@@ -1,0 +1,143 @@
+:root {
+  --paper: #f4f5eb;
+  --text: #1f342e;
+  --brand: #265a41;
+  --tint: #d8ead6;
+  --muted: #536458;
+  --line: #d0d8cb;
+  --surface: #fffffc;
+  --heading: var(--book);
+  --soft: 22px;
+}
+.wrap {
+  width: min(864px, 91%);
+}
+.compass {
+  background: var(--brand);
+  border-radius: 100%;
+  color: white;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+}
+.lead {
+  padding: 3rem 0 2.1rem;
+}
+.lead .split {
+  min-height: 43px;
+}
+.lead .split button,
+.turn button {
+  border-radius: 30px;
+  min-height: 35px;
+  padding: 0.4rem 0.9rem;
+}
+h1 {
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+}
+.ideas {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr 1fr;
+}
+.ideas button {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  text-align: left;
+  font-size: 1.1rem;
+  gap: 1rem;
+  padding: 1.35rem;
+  border-radius: 20px;
+  min-height: 92px;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  background: #d7ead2;
+}
+.ideas button:nth-child(2) .icon {
+  background: #f5dbb8;
+}
+.ideas button:nth-child(3) .icon {
+  background: #d9e7f6;
+}
+.ideas button:nth-child(4) .icon {
+  background: #ffdac6;
+}
+.chat {
+  max-height: clamp(230px, 42dvh, 490px);
+  padding: 0.35rem 0.75rem 0.25rem 0;
+  overflow: auto;
+}
+.turn {
+  padding-bottom: 1rem;
+}
+.ask {
+  padding: 0.85rem 1.3rem;
+  background: var(--tint);
+  max-width: 90%;
+  align-self: end;
+  border-radius: 23px 23px 4px 23px;
+  overflow-wrap: anywhere;
+}
+.answer {
+  max-width: 70ch;
+}
+.prose {
+  font: 1.3rem/1.52 var(--book);
+  margin-top: 0.6rem;
+}
+.turn .actions {
+  color: var(--brand);
+}
+.composer {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  background: var(--surface);
+  padding: 0.75rem;
+  gap: 0.6rem;
+  border: 1px solid var(--line);
+  box-shadow: 0 5px 16px #21443408;
+  border-radius: 22px;
+}
+.composer #message {
+  border: none;
+  background: none;
+  min-width: 0;
+}
+.composer button {
+  border-radius: 14px;
+  min-width: 80px;
+}
+@media (max-width: 650px) {
+  .lead {
+    padding: 1.5rem 0;
+  }
+  .ideas {
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+  }
+  .ideas button {
+    min-height: 72px;
+    padding: 0.85rem;
+    font-size: 1.02rem;
+  }
+  .composer {
+    padding: 0.5rem;
+    margin-top: 1rem;
+  }
+  .composer button {
+    min-width: 62px;
+  }
+  .prose {
+    font-size: 1.1rem;
+  }
+}

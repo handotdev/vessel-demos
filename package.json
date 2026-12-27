@@ -1,0 +1,43 @@
+{
+  "name": "vessel-demos",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Runnable Vessel examples for React and TypeScript. Each app works on its own.",
+  "engines": {
+    "node": ">=22.24.0",
+    "npm": ">=10"
+  },
+  "workspaces": [
+    "examples/*",
+    "showcase"
+  ],
+  "scripts": {
+    "dev": "node tools/run.mjs dev",
+    "docs": "node tools/docs.mjs",
+    "start": "node tools/run.mjs start",
+    "build": "node tools/run.mjs build",
+    "list": "node tools/run.mjs list",
+    "explain": "node tools/run.mjs explain",
+    "export": "node tools/run.mjs export",
+    "copy": "node tools/copy.mjs",
+    "gallery": "node tools/gallery.mjs",
+    "gallery:build": "node tools/gallery.mjs --build",
+    "gallery:test": "node test/gallery.mjs",
+    "check": "node tools/check.mjs",
+    "test": "node --test test/unit/*.test.mjs",
+    "test:browser": "node test/browser.mjs",
+    "test:standalone": "node test/standalone.mjs",
+    "screenshots": "node test/browser.mjs --screenshots",
+    "format": "prettier --write examples tools showcase test",
+    "format:check": "prettier --check examples tools showcase test",
+    "verify": "npm run check && npm test && npm run format:check && npm run test:browser"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "fflate": "0.8.4",
+    "playwright": "1.66.1",
+    "prettier": "3.6.2",
+    "typescript": "7.1.2"
+  }
+}

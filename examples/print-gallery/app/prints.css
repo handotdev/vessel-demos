@@ -1,0 +1,123 @@
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 24px;
+  justify-content: space-between;
+  margin: clamp(32px, 4vw, 68px) 0;
+}
+.intro sup {
+  font:
+    16px ui-monospace,
+    monospace;
+  letter-spacing: 0;
+  vertical-align: top;
+  display: inline-block;
+  margin: 1em 0 0 1em;
+  color: #a52d21;
+}
+.intro p {
+  max-width: 29ch;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px 24px;
+}
+.print {
+  display: block;
+  text-decoration: none;
+}
+.print:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.print img {
+  transition: transform 0.18s;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .print:hover img {
+    transform: translateY(-5px);
+  }
+}
+.caption {
+  display: flex;
+  gap: 16px;
+  border-bottom: 1px solid #c8c3b8;
+  padding: 15px 0;
+  align-items: center;
+}
+.caption span {
+  font:
+    14px ui-monospace,
+    monospace;
+  color: #7e392c;
+}
+.caption strong {
+  font-size: 20px;
+  letter-spacing: -0.03em;
+}
+.caption span:last-child {
+  margin-left: auto;
+  font:
+    22px Arial,
+    sans-serif;
+}
+.detail {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 7vw;
+  margin-top: 44px;
+  align-items: center;
+}
+.info {
+  display: grid;
+  gap: 26px;
+}
+.info h1 {
+  font-size: clamp(50px, 7.5vw, 108px);
+}
+.info p {
+  font:
+    clamp(19px, 1.7vw, 26px) / 1.4 Georgia,
+    serif;
+}
+.info a {
+  width: fit-content;
+}
+.info span {
+  font:
+    14px ui-monospace,
+    monospace;
+  color: #863225;
+}
+@media (max-width: 850px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .detail {
+    grid-template-columns: 1fr;
+  }
+  .detail img {
+    max-height: 54vh;
+    object-fit: contain;
+  }
+  .intro sup {
+    margin-left: 6px;
+  }
+}
+@media (max-width: 580px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .intro sup {
+    display: none;
+  }
+  .info {
+    gap: 16px;
+  }
+  .detail {
+    margin-top: 20px;
+  }
+}

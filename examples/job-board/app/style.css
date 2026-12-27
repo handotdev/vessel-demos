@@ -1,0 +1,133 @@
+:root {
+  --paper: #fcfcfa;
+  --brand: #242424;
+  --text: #1f1e1c;
+  --muted: #5d605b;
+  --line: #d9dad6;
+  --soft: 10px;
+}
+.wrap {
+  max-width: 1070px;
+}
+.stamp {
+  width: 28px;
+  height: 26px;
+  background: repeating-linear-gradient(90deg, #141414 1px 6px, transparent 6px 10px);
+  transform: skew(-12deg);
+}
+.bar > a {
+  font-weight: 650;
+  font-size: 0.96rem;
+  text-decoration: none;
+}
+.bar .wordmark {
+  font-size: 1.25rem;
+}
+h1 {
+  letter-spacing: -0.06em;
+  font-size: clamp(2.5rem, 5vw, 4.45rem);
+}
+h1 span {
+  color: #d9492a;
+}
+.kicker {
+  color: #a53820;
+}
+.finder {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 1rem;
+  align-items: end;
+}
+.finder button {
+  min-height: 44px;
+}
+.results {
+  padding: 2rem 0 1rem;
+}
+.results a {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.list {
+  border-top: 2px solid var(--text);
+}
+.posting {
+  display: grid;
+  grid-template-columns: 48px 2fr 0.85fr 0.85fr 1fr 20px;
+  gap: 1rem;
+  padding: 1.25rem 0.6rem;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  font-size: 0.93rem;
+}
+.posting:hover {
+  background: #f3f2ea;
+}
+.posting h2 {
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+}
+.avatar {
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 11px;
+  background: #ded6ff;
+  font-size: 1.3rem;
+}
+.tone1 {
+  background: #b1e6cd;
+}
+.tone2 {
+  background: #ffe3a0;
+}
+.tone3 {
+  background: #ffc4ad;
+}
+.paging {
+  justify-content: center;
+  margin: 2rem 0;
+}
+.pay {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 790px) {
+  .finder {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .finder label:first-child,
+  .finder button {
+    grid-column: 1/-1;
+  }
+  .posting {
+    grid-template-columns: 44px 1fr auto;
+    gap: 0.55rem 0.75rem;
+    padding: 1rem 0.1rem;
+  }
+  .avatar {
+    width: 40px;
+    height: 40px;
+  }
+  .posting .term,
+  .posting > span:last-child {
+    display: none;
+  }
+  .posting .city,
+  .posting .pay {
+    grid-row: 2;
+    font-size: 0.8rem;
+  }
+  .posting .city {
+    grid-column: 2;
+  }
+  .posting .pay {
+    grid-column: 3;
+  }
+  .posting > div {
+    grid-column: 2/-1;
+  }
+}
