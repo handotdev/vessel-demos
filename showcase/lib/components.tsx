@@ -1,7 +1,39 @@
 import { useState } from 'react'
 import { useHydrated } from 'vessel-react'
+import { repo, origin, base } from './site'
 
-export const repo = 'https://github.com/handotdev/vessel-demos'
+type PageInfo = {
+  title: string
+  description: string
+  path?: string
+  screenshot?: string
+  alt?: string
+}
+
+export function Metadata({
+  title,
+  description,
+  path = '',
+  screenshot = 'gallery.jpg',
+  alt = 'The Vessel example gallery',
+}: PageInfo) {
+  const url = origin + base + path
+  return (
+    <>
+      <title>{title}</title>
+      <meta name="description" content={description} />
+      <link rel="canonical" href={url} />
+      <meta property="og:type" content="website" />
+      <meta property="og:url" content={url} />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:image" content={origin + base + screenshot} />
+      <meta property="og:image:alt" content={alt} />
+      <meta name="twitter:card" content="summary_large_image" />
+    </>
+  )
+}
+
 export function Header({ home = './', compare = false }: { home?: string; compare?: boolean }) {
   return (
     <>

@@ -15,6 +15,9 @@ async function upload(page, text, name = 'studio.csv') {
     .getByLabel('Choose a CSV')
     .setInputFiles({ name, mimeType: 'text/csv', buffer: Buffer.from(text) })
 }
+export async function ready({ page }) {
+  await page.locator('input[type="file"]:enabled').waitFor()
+}
 export async function task({ page }) {
   await upload(page, statement())
   await button(page, 'Import 1000 ready rows').waitFor()

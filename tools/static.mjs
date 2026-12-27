@@ -2,10 +2,10 @@ import { createServer } from 'node:http'
 import { readFile, stat } from 'node:fs/promises'
 import { extname, join, resolve, sep } from 'node:path'
 import { root } from './catalog.mjs'
+import { base, origin } from '../showcase/lib/site.ts'
 
+export { base, origin }
 export const site = join(root, '.site')
-export const base = '/vessel-demos/'
-export const origin = 'https://handotdev.github.io'
 const types = {
   '.ico': 'image/x-icon',
   '.css': 'text/css',

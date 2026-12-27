@@ -36,6 +36,18 @@ function staticLinks() {
       assert.ok(existsSync(local), page + ' links to missing ' + href)
     }
     assert.ok(!html.includes('"/_bless/'), 'Unprefixed module in ' + page)
+    const image = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1]
+    if (image) {
+      const url = new URL(image)
+      assert.ok(url.href.startsWith(origin + base))
+      assert.ok(
+        existsSync(join(site, url.pathname.slice(base.length))),
+        'Missing card image at ' + image,
+      )
+    }
+    for (const [tag] of html.matchAll(/<link [^>]*data-bless-css[^>]*>/g)) {
+      assert.match(tag, /media="all"/, 'Prevent a second stylesheet request on ' + page)
+    }
   }
   console.log('PASS local links on', pages, 'pages')
 }
@@ -84,6 +96,10 @@ async function visit(browser, url, viewport, work) {
     if (res.status() >= 400) failures.push(res.status() + ' ' + res.url())
   })
   try {
+    if (values.published) {
+      page.setDefaultTimeout(15000)
+      page.setDefaultNavigationTimeout(30000)
+    }
     await work(session)
     session.assertClean()
     assert.deepEqual(failures, [])
@@ -123,6 +139,8 @@ async function catalogFlow({ page }, url, size) {
   await accessibility(page)
   await page.locator('tbody tr').first().locator('a').click()
   await page.locator('.pitch').waitFor()
+  await page.locator('.switch button:enabled').first().waitFor()
+  await paint(page)
   await screenCheck(page)
   console.log('PASS search, filters, preview, comparison and accessibility', size)
 }
@@ -133,6 +151,18 @@ async function checkApps(browser, url) {
       const response = await page.goto(url + 'examples/' + app.id + '/')
       assert.equal(response.status(), 200)
       assert.equal(await page.locator('h1').textContent(), app.title)
+      assert.equal(
+        await page.locator('link[rel="canonical"]').getAttribute('href'),
+        origin + base + 'examples/' + app.id + '/',
+      )
+      assert.equal(
+        await page.locator('meta[property="og:image"]').getAttribute('content'),
+        origin + base + 'previews/' + app.id + '.jpg',
+      )
+      assert.equal(
+        await page.locator('meta[property="og:description"]').getAttribute('content'),
+        app.summary,
+      )
       await page.locator('.switch button:enabled').first().waitFor()
       assert.equal(await page.locator('.chapter pre').count(), 3)
       assert.equal(await page.locator('.source[href*="#L"]').count(), 3)

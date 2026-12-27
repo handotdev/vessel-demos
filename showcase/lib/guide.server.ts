@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { repo } from './site.ts'
 
 type Step = { title: string; file: string; at: string; body: string; lines?: number }
 type Guide = { change: string; limit: string; steps: Step[] }
@@ -34,7 +35,8 @@ export function readGuide(root: string, id: string) {
         .join('\n')
         .trimEnd()
       const url =
-        'https://github.com/handotdev/vessel-demos/blob/main/examples/' +
+        repo +
+        '/blob/main/examples/' +
         id +
         '/' +
         file.split('/').map(encodeURIComponent).join('/') +

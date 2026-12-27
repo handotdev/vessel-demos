@@ -1,5 +1,6 @@
 import { readFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
+import { repo } from './site.ts'
 
 type Example = {
   id: string
@@ -28,7 +29,7 @@ export const items = source.map((entry) => ({
   delivery: modes[entry.mode],
   bytes: bytes[entry.id] ?? null,
   tryPath: 'play/' + entry.id + entry.route + (entry.route === '/' ? '' : '/'),
-  source: 'https://github.com/handotdev/vessel-demos/tree/main/examples/' + entry.id,
+  source: repo + '/tree/main/examples/' + entry.id,
 }))
 export type Demo = (typeof items)[number]
 export const version = JSON.parse(readFileSync('package.json', 'utf8')).dependencies[

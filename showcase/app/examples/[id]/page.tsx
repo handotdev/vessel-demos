@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useHydrated, type LoadContext, type PageProps } from 'vessel-react'
 import { readGuide } from '../../../lib/guide.server'
 import { items, version } from '../../../lib/data.server'
-import { Header, Footer, Copy, size } from '../../../lib/components'
+import { Header, Footer, Copy, size, Metadata } from '../../../lib/components'
 import '../../site.css'
 
 export const prerender = true
@@ -32,8 +32,13 @@ export default function Example({ data }: PageProps<typeof load>) {
   const production = demo.id === 'offline-pantry'
   return (
     <div className="wrap">
-      <title>{demo.title + ' · Vessel demos'}</title>
-      <meta name="description" content={demo.summary} />
+      <Metadata
+        title={demo.title + ' · Vessel demos'}
+        description={demo.summary}
+        path={'examples/' + demo.id + '/'}
+        screenshot={'previews/' + demo.id + '.jpg'}
+        alt={demo.name + ' on desktop'}
+      />
       <Header home={home} />
       <main id="main">
         <div className="crumb">

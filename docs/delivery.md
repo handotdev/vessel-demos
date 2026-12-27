@@ -29,7 +29,11 @@ The gallery uses `vessel explain <route> --json` after an export for live sites 
 
 **Compare one site’s routes.** Run `npm run explain -- trail-journal /`, then repeat for `/hikes/tarn`. The index is plain HTML. The story adds a React widget. Isolating the widget reduces the amount of page code that needs hydration, but the browser still downloads the widget runtime.
 
-**Test a delivery change.** In a copy of the print archive, change a plain stylesheet import to a CSS Module with a binding used in JSX. Inspect the build and its reported reason. On the pinned alpha, that change can move the whole page to full React. The [circuit puzzle](../examples/circuit-game/) demonstrates CSS Modules on an interactive route.
+**Test a delivery change.** In a copy of the print archive, change a plain stylesheet import to a CSS Module with a binding used in JSX. Run the build again. On the pinned alpha, that change can move the whole page to full React and trip the zero-byte limit. To inspect the new bundle, temporarily raise the limit in the copy’s `vessel.config.json` and rebuild. The [circuit puzzle](../examples/circuit-game/) demonstrates CSS Modules on an interactive route.
+
+## Keep a budget
+
+Each project declares a maximum size for initial JavaScript in `vessel.config.json`. These are example-specific limits. The HTML-only routes use zero. The trail journal sets separate limits for the index and the interactive article. The build fails when a route exceeds its budget. Inspect the new imports with `npm run explain` before changing a limit.
 
 ## What the number leaves out
 

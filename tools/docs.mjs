@@ -1,12 +1,11 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { catalog, root, folder } from './catalog.mjs'
-import { base, origin } from './static.mjs'
+import { base, origin, repo } from '../showcase/lib/site.ts'
 import { readGuide } from '../showcase/lib/guide.server.ts'
 
 const check = process.argv.includes('--check')
 const site = origin + base
-const repo = 'https://github.com/handotdev/vessel-demos'
 const md = (path) => path.split('/').map(encodeURIComponent).join('/')
 const delivery = { full: 'Full React', html: 'HTML only', islands: 'Isolated widget' }
 function save(path, value) {

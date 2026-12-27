@@ -31,6 +31,12 @@ function publish(from, prefix) {
               : ''
           return attr + '="' + mount + url + slash + '"'
         })
+        // Vessel sets media to "all" on hydration. Setting it up front prevents
+        // WebKit from detaching and fetching the same stylesheet again.
+        .replaceAll(
+          '<link rel="stylesheet" data-bless-css href=',
+          '<link rel="stylesheet" data-bless-css media="all" href=',
+        )
         .replaceAll('"/_bless/', '"' + mount + '_bless/')
         .replace('</head>', `<link rel="icon" href="${mount}favicon.ico"></head>`)
       writeFileSync(target, contents)
@@ -61,6 +67,7 @@ rmSync(site, { force: true, recursive: true })
 mkdirSync(join(site, 'download'), { recursive: true })
 writeFileSync(join(site, '.nojekyll'), '')
 publish(join(showcase, 'dist'), '')
+cpSync(join(root, 'docs/gallery.jpg'), join(site, 'gallery.jpg'))
 cpSync(join(root, 'docs/previews'), join(site, 'previews'), { recursive: true })
 for (const app of catalog) {
   if (app.live) publish(join(folder(app.id), 'dist'), 'play/' + app.id + '/')

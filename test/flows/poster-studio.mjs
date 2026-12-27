@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { button, exact } from '../helpers.mjs'
+export async function ready({ page }) {
+  await page.locator('svg[aria-disabled="false"]').first().waitFor()
+}
 export async function task({ page }) {
   const target = page.locator('path[data-shape="8"]')
   const box = await target.boundingBox()

@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict'
 import { button, exact, heading } from '../helpers.mjs'
+export async function ready({ page }) {
+  await page.locator('input[type="search"]:enabled').waitFor()
+}
 export async function task({ page }) {
   await button(page, 'Parks').click()
   await exact(page, '120 places').waitFor()

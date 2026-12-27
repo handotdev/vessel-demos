@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useHydrated, type PageProps } from 'vessel-react'
 import { items } from '../lib/data.server'
-import { Header, Footer, Copy } from '../lib/components'
+import { Header, Footer, Copy, Metadata } from '../lib/components'
 import './site.css'
 
 export const prerender = true
@@ -87,10 +87,9 @@ export default function Gallery({ data }: PageProps<typeof load>) {
   const filtered = results.length < data.items.length || q.length > 0
   return (
     <div className="wrap">
-      <title>Vessel demos · React and TypeScript examples</title>
-      <meta
-        name="description"
-        content="Explore working Vessel applications with source, guides and standalone downloads. Try the static examples in your browser."
+      <Metadata
+        title="Vessel demos · React and TypeScript examples"
+        description="Explore working Vessel applications with source, guides and standalone downloads. Try the static examples in your browser."
       />
       <Header />
       <main id="main">

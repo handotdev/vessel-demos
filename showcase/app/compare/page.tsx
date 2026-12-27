@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useHydrated, type PageProps } from 'vessel-react'
 import { items, version } from '../../lib/data.server'
-import { Header, Footer, size } from '../../lib/components'
+import { Header, Footer, size, Metadata } from '../../lib/components'
 import '../site.css'
 export const prerender = true
 export function load() {
@@ -23,7 +23,11 @@ export default function Compare({ data }: PageProps<typeof load>) {
   const max = Math.max(1, ...rows.map((item) => item.bytes ?? 0))
   return (
     <div className="wrap">
-      <title>Compare initial JavaScript · Vessel demos</title>
+      <Metadata
+        title="Compare initial JavaScript · Vessel demos"
+        description="Explore the JavaScript each Vessel example sends on a first visit. Sort by size, project or delivery mode."
+        path="compare/"
+      />
       <Header home="../" compare />
       <main id="main" className="compare">
         <div className="crumb">
