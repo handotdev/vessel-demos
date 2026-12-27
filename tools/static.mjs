@@ -14,6 +14,7 @@ const types = {
   '.jpg': 'image/jpeg',
   '.json': 'application/json',
   '.svg': 'image/svg+xml',
+  '.woff2': 'font/woff2',
   '.xml': 'application/xml',
   '.zip': 'application/zip',
 }

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useHydrated, type PageProps } from 'vessel-react'
 import { items } from '../lib/data.server'
 import { Header, Footer, Copy, Metadata } from '../lib/components'
-import './site.css'
+import { Landscape } from '../lib/landscape'
 
 export const prerender = true
 export function load() {
@@ -94,23 +94,17 @@ export default function Gallery({ data }: PageProps<typeof load>) {
       <Header />
       <main id="main">
         <div className="hero">
-          <div>
-            <h1>
-              Vessel <em>demos</em>
-            </h1>
+          <div className="intro">
+            <h1>Vessel demos</h1>
             <p>
-              {data.items.length} React projects you can take apart. Try {data.live} in your browser
-              or download any one to run locally.
+              {data.items.length} React apps with source code and guides. Try {data.live} in your
+              browser or download any app to run locally.
             </p>
+            <a className="first" href="./examples/ticket-booth/">
+              Start with the ticket booth <span aria-hidden="true">→</span>
+            </a>
           </div>
-          <a className="first" href="./examples/ticket-booth/">
-            <span className="spark" aria-hidden="true">
-              ✳
-            </span>
-            <span>
-              <small>New to Vessel?</small>Start with the ticket booth <b aria-hidden="true">↗</b>
-            </span>
-          </a>
+          <Landscape />
         </div>
 
         <div className="tools">
@@ -128,16 +122,29 @@ export default function Gallery({ data }: PageProps<typeof load>) {
               <path d="m15 15 6 6" />
             </svg>
             <input
+              aria-keyshortcuts="/"
               disabled={!ready}
               type="search"
               aria-label="Search examples"
               maxLength={100}
-              placeholder="Search by app, topic or feature"
+              placeholder="Search apps and features"
               value={q}
               onChange={(e) => change({ q: e.target.value })}
             />
             <kbd aria-hidden="true">/</kbd>
           </label>
+          <select
+            className="categorySelect"
+            value={category}
+            aria-label="Category"
+            disabled={!ready}
+            onChange={(e) => change({ category: e.target.value })}
+          >
+            <option value="All">All topics</option>
+            {data.categories.map((name) => (
+              <option key={name}>{name}</option>
+            ))}
+          </select>
           <select
             value={level}
             aria-label="Difficulty"
@@ -151,12 +158,15 @@ export default function Gallery({ data }: PageProps<typeof load>) {
           <button
             type="button"
             className="live"
+            aria-label="Live demos only"
             aria-pressed={live}
             disabled={!ready}
             onClick={() => change({ live: !live })}
           >
             <span aria-hidden="true" className="dot" />
-            Live demos only
+            <span>
+              Live<span className="liveLabel"> demos only</span>
+            </span>
           </button>
         </div>
         <div className="bar">
@@ -176,10 +186,14 @@ export default function Gallery({ data }: PageProps<typeof load>) {
             <span role="status">
               {results.length} {results.length === 1 ? 'example' : 'examples'}
             </span>
-            {filtered && (
+            {filtered ? (
               <button className="clear" onClick={() => change(defaults)}>
                 Clear filters
               </button>
+            ) : (
+              <a className="compareShortcut textLink" href="./compare/">
+                Compare examples →
+              </a>
             )}
           </div>
         </div>

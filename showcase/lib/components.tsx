@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import { useContext, useEffect, useRef, useState } from 'react'
+import { GitHubIcon, Mark, Menu, Moon, Sun } from './icons'
+import { Theme } from './theme'
 import { useHydrated } from 'vessel-react'
 import { repo, origin, base } from './site'
 
@@ -34,41 +36,99 @@ export function Metadata({
   )
 }
 
-export function Header({ home = './', compare = false }: { home?: string; compare?: boolean }) {
+type Navigation = { home: string; compare: boolean }
+
+function Links({ home, compare }: Navigation) {
+  return (
+    <>
+      <a href="https://vesseljs.com/start">Documentation</a>
+      <a href={home + 'compare/'} aria-current={compare ? 'page' : undefined}>
+        Compare
+      </a>
+      <a href={home + '#start'}>Quick start</a>
+    </>
+  )
+}
+
+export function Header({ home = './', compare = false }: Partial<Navigation>) {
+  const { light, toggle } = useContext(Theme)
+  const ready = useHydrated()
+  const menu = useRef<HTMLDetailsElement>(null)
+
+  useEffect(() => {
+    const element = menu.current!
+    const stop = new AbortController()
+    const options = { signal: stop.signal }
+    function close() {
+      element.open = false
+    }
+    document.addEventListener(
+      'click',
+      (event) => {
+        if (!element.querySelector('summary')?.contains(event.target as Node)) close()
+      },
+      options,
+    )
+    document.addEventListener(
+      'keydown',
+      (event) => {
+        if (element.open && event.key === 'Escape') {
+          close()
+          element.querySelector('summary')?.focus()
+        }
+      },
+      options,
+    )
+    matchMedia('(max-width: 700px)').addEventListener('change', close, options)
+    return () => stop.abort()
+  }, [])
+
   return (
     <>
       <a className="skip" href="#main">
         Skip to content
       </a>
       <header className="top">
-        <a href={home} className="logo">
-          <img alt="Vessel" src={home + 'vessel.svg'} width="113" height="40" />
-          <span>Demos</span>
-        </a>
         <nav aria-label="Main">
-          <a href={home + 'compare/'} aria-current={compare ? 'page' : undefined}>
-            Compare
+          <a href={home} className="logo" aria-label="Vessel demos home">
+            <Mark />
+            Vessel
           </a>
-          <a className="getting" href={home + '#start'}>
-            Quick start
-          </a>
-          <a className="docs" href="https://vesseljs.com/">
-            Vessel docs <span aria-hidden="true">↗</span>
-          </a>
+          <div className="desktopLinks">
+            <Links home={home} compare={compare} />
+          </div>
           <a className="repo" href={repo}>
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 20 20"
-              aria-hidden="true"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-            >
-              <path d="M6 4L1 10l5 6M14 4l5 6-5 6M12 2L8 18" />
-            </svg>
+            <GitHubIcon />
             GitHub
           </a>
+          <button
+            className="theme"
+            type="button"
+            disabled={!ready}
+            onClick={toggle}
+            aria-keyshortcuts="t"
+            aria-label={'Switch to ' + (light ? 'dark' : 'light') + ' mode'}
+          >
+            <Sun />
+            <Moon />
+          </button>
+          <details
+            className="menu"
+            ref={menu}
+            onBlur={(event) => {
+              // WebKit blurs the summary with no next focus target before dispatching a tap.
+              // Let the document click handler close the menu once the link has been activated.
+              if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget))
+                event.currentTarget.open = false
+            }}
+          >
+            <summary aria-label="Menu">
+              <Menu />
+            </summary>
+            <div className="mobileLinks">
+              <Links home={home} compare={compare} />
+            </div>
+          </details>
         </nav>
       </header>
     </>
@@ -77,8 +137,8 @@ export function Header({ home = './', compare = false }: { home?: string; compar
 export function Footer({ home = './' }: { home?: string }) {
   return (
     <footer>
-      <span>
-        Built with <a href="https://vesseljs.com/">Vessel</a> ·{' '}
+      <span className="credit">
+        <Mark /> Built with <a href="https://vesseljs.com/">Vessel</a> ·{' '}
         <a href={repo + '/blob/main/LICENSE'}>MIT license</a>
       </span>
       <nav aria-label="Footer">

@@ -1,8 +1,7 @@
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { useHydrated, type PageProps } from 'vessel-react'
 import { items, version } from '../../lib/data.server'
 import { Header, Footer, size, Metadata } from '../../lib/components'
-import '../site.css'
 export const prerender = true
 export function load() {
   return { items, version }
@@ -33,9 +32,7 @@ export default function Compare({ data }: PageProps<typeof load>) {
         <div className="crumb">
           <a href="../">← All examples</a>
         </div>
-        <h1>
-          Initial <em>JavaScript</em>
-        </h1>
+        <h1>Initial JavaScript</h1>
         <p>
           Compare the JavaScript a visitor needs on the first visit to each route. A smaller
           download can help on a slow connection. Page speed also depends on the server, images and
@@ -85,7 +82,18 @@ export default function Compare({ data }: PageProps<typeof load>) {
               <tr key={row.id}>
                 <th scope="row">
                   <a href={'../examples/' + row.id + '/'}>{row.title}</a>
-                  <code>{row.route}</code>
+                  <code>
+                    {row.route.split('/').map((part, i) => (
+                      <Fragment key={i}>
+                        {i > 0 && (
+                          <>
+                            /<wbr />
+                          </>
+                        )}
+                        {part}
+                      </Fragment>
+                    ))}
+                  </code>
                 </th>
                 <td>{row.delivery}</td>
                 <td>

@@ -40,6 +40,13 @@ function publish(from, prefix) {
         .replaceAll('"/_bless/', '"' + mount + '_bless/')
         .replace('</head>', `<link rel="icon" href="${mount}favicon.ico"></head>`)
       writeFileSync(target, contents)
+    } else if (!prefix && ext === '.css') {
+      // Font paths refer to the showcase's public directory during local development.
+      const css = readFileSync(path, 'utf8').replace(
+        /url\((["']?)\/type\//g,
+        'url($1' + mount + 'type/',
+      )
+      writeFileSync(target, css)
     } else if (ext === '.xml') {
       writeFileSync(
         target,

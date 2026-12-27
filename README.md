@@ -131,4 +131,4 @@ See [contributing](CONTRIBUTING.md) for the full checks and how to add an exampl
 
 The examples pin `vessel-react@0.2.0-alpha.21`, an alpha release. They use fictional data, simulated transactions and local storage where appropriate. Each guide describes its limits. Review identity, permissions, persistence and error handling before using a demo with real visitors or private data.
 
-[MIT](LICENSE) · The gallery uses the [Vessel logo](https://github.com/handotdev/vessel/blob/main/docs/vessel-logo.svg) from the [MIT-licensed framework](https://github.com/handotdev/vessel/blob/main/LICENSE).
+[MIT](LICENSE) · The gallery adapts the icons and river illustration from the [Vessel website](https://github.com/handotdev/vessel/tree/main/examples/docs) under the [same license](https://github.com/handotdev/vessel/blob/main/LICENSE). The [self-hosted fonts](showcase/public/type/) include their own licenses.

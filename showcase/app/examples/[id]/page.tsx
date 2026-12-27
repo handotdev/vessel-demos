@@ -3,7 +3,6 @@ import { useHydrated, type LoadContext, type PageProps } from 'vessel-react'
 import { readGuide } from '../../../lib/guide.server'
 import { items, version } from '../../../lib/data.server'
 import { Header, Footer, Copy, size, Metadata } from '../../../lib/components'
-import '../../site.css'
 
 export const prerender = true
 export function generateStaticParams() {

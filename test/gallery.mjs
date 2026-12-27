@@ -86,7 +86,10 @@ async function downloads(url) {
 }
 
 async function visit(browser, url, viewport, work) {
-  const session = await newSession(browser, new URL(url).origin, { viewport })
+  const session = await newSession(browser, new URL(url).origin, {
+    viewport,
+    hasTouch: viewport.width <= 700,
+  })
   const { page } = session
   const failures = []
   page.on('console', (msg) => {
@@ -113,26 +116,62 @@ async function catalogFlow({ page }, url, size) {
   await page.locator('input:enabled').waitFor()
   await screenCheck(page)
   assert.equal(await cards.count(), catalog.length)
+  await page.waitForFunction(() => document.querySelector('canvas.river')?.hasAttribute('width'))
+  await page.evaluate(() => document.fonts.ready)
+  const fonts = await page.evaluate(() =>
+    Array.from(document.fonts, (f) =>
+      f.status === 'loaded' ? f.family.replaceAll(/["']/g, '') : null,
+    ),
+  )
+  for (const face of ['Inter', 'Sora', 'Paper Mono']) assert.ok(fonts.includes(face), face)
+  const mobile = page.viewportSize().width <= 700
+  const menu = page.locator('.menu summary')
+  assert.equal(await menu.isVisible(), mobile)
+  if (mobile) {
+    await menu.click()
+    await page.locator('.mobileLinks').getByText('Documentation').waitFor()
+    await page.keyboard.press('Escape')
+    assert.equal(await page.locator('.mobileLinks').isVisible(), false)
+    assert.ok(await menu.evaluate((el) => document.activeElement === el))
+    await menu.tap()
+    await page.locator('.mobileLinks').getByText('Quick start').tap()
+    await page.waitForURL(url + '#start')
+    assert.equal(await page.locator('.mobileLinks').isVisible(), false)
+    await page.evaluate(() => window.scrollTo(0, 0))
+  }
   await accessibility(page)
+  await button(page, 'Switch to light mode').click()
+  await page.locator('html.light').waitFor()
+  await accessibility(page)
+  await page.keyboard.press('t')
+  await page.locator('html:not(.light)').waitFor()
   await page.keyboard.press('/')
   const search = page.getByRole('searchbox')
   assert.equal(await search.evaluate((el) => el === document.activeElement), true)
+  await page.keyboard.type('t')
+  assert.equal(await search.inputValue(), 't')
+  assert.equal(await page.locator('html.light').count(), 0)
   await search.fill('unknown-app-name')
   await button(page, 'Show every project').click()
   await button(page, 'Live demos only').click()
   assert.equal(await cards.count(), catalog.filter((item) => item.live).length)
-  await button(page, 'Creative').click()
+  if (mobile) await page.getByRole('combobox', { name: 'Category' }).selectOption('Creative')
+  else await button(page, 'Creative').click()
   await page.getByLabel('Difficulty').selectOption('Start')
   await search.fill('print')
+  await button(page, 'Switch to light mode').click()
   await page.reload()
   await page.locator('.clear').waitFor()
+  await button(page, 'Switch to dark mode').waitFor()
   assert.equal(await cards.count(), 1)
   await page.getByRole('link', { name: /^Print archive/ }).click()
+  await button(page, 'Switch to dark mode').waitFor()
   await button(page, 'Phone').click()
   await page.locator('.phone img').evaluate((img) => img.decode())
   await screenCheck(page)
   await accessibility(page)
   await page.getByRole('link', { name: /Compare all/ }).click()
+  await button(page, 'Switch to dark mode').click()
   await page.getByRole('combobox').selectOption('name')
   await screenCheck(page)
   assert.equal(await page.locator('tbody tr').count(), catalog.length)
@@ -200,8 +239,13 @@ try {
   const url = server?.url ?? origin + base
   if (values.capture) {
     await visit(browser, url, { width: 1440, height: 880 }, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.goto(url)
       await page.locator('input:enabled').waitFor()
+      await page.waitForFunction(() =>
+        document.querySelector('canvas.river')?.hasAttribute('width'),
+      )
+      await page.evaluate(() => document.fonts.ready)
       await Promise.all(
         (await page.locator('.shot img').all())
           .slice(0, 3)
